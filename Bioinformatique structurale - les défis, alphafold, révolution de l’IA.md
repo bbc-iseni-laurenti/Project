@@ -9,6 +9,17 @@
 	- Exercices : problèmes sur papier ou manipulation sur des sites internet
 	
 https://docs.google.com/presentation/d/18JIR0T6AC7BA6xkrJQSpcKlwdzln7SNlVQrA-vwR4J4/edit?slide=id.g99f2f57a71_0_217#slide=id.g99f2f57a71_0_217
+
+## What is structural bioinformatics?
+
+Structural bioinformatics is a branch of bioinformatics that combines biology, chemistry, and computational science, and focuses on the analysis and prediction of the three-dimensional structures of biological macromolecules, such as proteins, RNA, and DNA.
+
+Structural bioinformatics, for example, plays a vital role in drug design by enabling the identification of potential drug targets and molecules that can interact specifically with these targets. Structural bioinformatics can also help identify structural abnormalities in proteins that can be linked to diseases, leading to better diagnostic and therapeutic strategies. 
+
+In this course, we'll focus particularly of the prediction of proteins structures.
+
+Source:
+[Structural bioinformatics - Wikipedia](https://en.wikipedia.org/wiki/Structural_bioinformatics)
 ## Protein structure
 Proteins are the end products of the decoding process that starts with the information in cellular DNA. As workhorses of the cell, proteins compose structural and motor elements in the cell, and they serve as the catalysts for virtually every biochemical reaction that occurs in living things.
 
@@ -42,6 +53,7 @@ Knowing the precise 3D shape of a protein allows scientists to understand how di
 
 Even though proteins are considered macromolecules, they are too small to visualize, even with a microscope. So, scientists must use indirect methods to figure out what they look like and how they are folded.
 
+Source:
 https://www.nature.com/scitable/topicpage/protein-structure-14122136/
 
 ## PDB
@@ -53,8 +65,7 @@ Each entry in the PDB corresponds to a specific molecular structure. It provides
 
 The archive is managed by the **wwPDB** (Worldwide Protein Data Bank), a collaborative international partnership between regional organizations in the US (RCSB), Europe (PDBe), Japan (PDBj), and the Biological Magnetic Resonance Data Bank.
 
-!!! You can explore the database, search for specific molecules, and interact with 3D renderings using the [RCSB PDB](https://www.rcsb.org/) website. For interactive learning and visual guides, you can visit PDB-101.
-
+Sources:
 https://www.nsf.gov/impacts/protein-data-bank
 https://pdb101.rcsb.org/learn/paper-models
 
@@ -83,6 +94,7 @@ Protein crystallography is difficult:
 - Crystallization is hard, and many proteins refuse to crystallize (membrane proteins, flexible proteins, large complexes)
 - X-rays damage crystals over time
 
+Source:
 https://pmc.ncbi.nlm.nih.gov/articles/PMC1186895/
 #### Nuclear magnetic resonance (NMR) spectroscopy
 
@@ -102,6 +114,7 @@ NMR transformed chemistry because it allowed researchers to determine molecular 
 
 NMR is especially powerful for small-to-medium proteins.
 
+Source:
 https://www.sciencedirect.com/topics/materials-science/nuclear-magnetic-resonance-spectroscopy
 #### Cryogenic electron microscopy (cryo-EM)
 
@@ -130,11 +143,12 @@ Finally, researchers fit protein chains into the density map, assign amino acids
 
 For decades, X-ray crystallography dominated structural biology. Cryo-EM initially had relatively poor resolution, but several breakthroughs (direct electron detectors lead to improvement in image quality, better image-processing algorithms lead to massive gains in reconstruction accuracy, increased computational power enabled large-scale averaging and classification) changed everything. Finally, Cryo-EM achieved near-atomic resolution for many complexes, becoming revolutionary.
 
-https://pmc.ncbi.nlm.nih.gov/articles/PMC3537914/
-
 However, despite the progress made in experimental techniques, determining protein structure experimentally is inherently time and labour-consuming, and involves many troubleshooting steps. As a result, the number of known protein sequences has always been greater than the number of available protein structures. In January 2024, the number of experimental structures available in the PDB was slightly over 215,000, in comparison to the staggering ~250 million protein sequences available through UniProt.
 
-AlphaFold, as explained in subsequent sections, revolutionised the field by providing an effective way to predict highly accurate protein structures.
+AlphaFold, as explained in following sections, revolutionised the field by providing an effective way to predict highly accurate protein structures.
+
+Source:
+https://pmc.ncbi.nlm.nih.gov/articles/PMC3537914/
 
 ## The protein folding problem
 
@@ -174,6 +188,8 @@ Small proteins (<100–150 residues), could sometimes be folded close to atomic 
 
 Many of these limitations were dramatically improved by DeepMind’s AlphaFold.   
 
+Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC2680823/
+
 ## CASP
 
 **CASP (Critical Assessment of Structure Prediction)** is a worldwide biennial community experiment that evaluates computational methods for predicting the three-dimensional (3D) structure of proteins from their amino acid sequences. It is the benchmark competition where researchers predict protein structures before experimental structures are released, so it is also the testing ground for validating Artificial Intelligence (AI) and computational tools in structural biology.
@@ -182,6 +198,7 @@ CASP is basically the “Olympics of protein structure prediction.” Researcher
 
 CASP14 became historic because AlphaFold2 achieved accuracy close to experimental methods for many proteins. Before this protein structure prediction was considered one of biology’s hardest open problems. After CASP14, many scientists felt the field had fundamentally changed.
 
+Sources:
 https://pmc.ncbi.nlm.nih.gov/articles/PMC8726744/
 
 ## AlphaFold 
@@ -260,9 +277,101 @@ In summary:
 5. The model directly predicts 3D coordinates end-to-end.
 6. Recycling iteratively improves the structure.
 
+Sources:
+https://pmc.ncbi.nlm.nih.gov/articles/PMC8371605/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC8592092/
+
 ## What AlphaFold does NOT fully solve
 
-TODO (Diana)
+AlphaFold solved a major _part_ of protein structure prediction. It accelerated biological research. It helped researchers study proteins that are hard to analyze experimentally. It opened new possibilities in medicine, drug discovery, and biotechnology. But it did **not** fully solve the broader biological problem of understanding proteins.
+
+Given an amino acid sequence and evolutionary information, AlphaFold can predict a likely 3D structure for a single protein, often with accuracy close to experiments. But the problem is much more complex. Proteins depend on cellular environments, and often function through dynamics rather than through one rigid structure. Therefore, there are some major remaining challenges that we try to discuss as follows.
+
+### 1. Predicting structures from a single protein sequence
+
+One of AlphaFold’s biggest strengths is also one of its dependencies:  it relies heavily on **evolutionary information**. Indeed, AlphaFold does not look at a protein sequence completely “in isolation” : with multiple sequence alignment as input, it compares the sequence to many related protein sequences from evolution. 
+
+The idea is that if two amino acids tend to mutate together across evolution, then they are probably physically close in the folded protein structure. This evolutionary signal gives AlphaFold enormous predictive power.
+
+The limitation is that some proteins do not have many known evolutionary relatives.
+
+For example, newly discovered proteins, synthetic proteins, highly unusual proteins, viral proteins,  or proteins from poorly studied organisms don't have much evolution information available.
+
+In these cases, the model becomes less reliable because it has fewer evolutionary patterns,
+fewer examples of similar structures, and less statistical guidance.
+
+This is one reason why researchers still want methods capable of predicting structures from a **single sequence alone**.
+
+### 2. Interpolation vs understanding
+
+Some scientists argue AlphaFold is extremely good at recognizing patterns from known proteins, but less capable of truly understanding folding physics. AlphaFold is excellent at predicting structures similar to what it has effectively “seen before,” but it may struggle with genuinely novel situations.
+
+This is why predictions become riskier for proteins very different from the training data.
+
+### 3. Proteins are dynamic, not static
+
+This is probably the _most important_ limitation emphasized in the newer papers. AlphaFold usually predicts **one structure** for one protein.
+
+But real proteins are not frozen objects. They constantly move, interact, change shape, and transition between many conformations.
+
+This collection of possible shapes is called a **conformational ensemble**.
+
+Many proteins function _because_ they change shape. For example, enzymes open and close during catalysis, signalling proteins activate only in certain conformations, and receptors change conformation when binding molecules. Proteins more often transitions between structures, rather than keeping the same static one.
+
+AlphaFold generally predicts the most probable or stable structure. But important biological events may happen in rare conformations, transient intermediate states, or short-lived structures.
+Those may be exactly the states important to analyse for disease, drug binding, or signalling.
+
+A major example involves **drug discovery**: some drug-binding pockets appear only temporarily during protein motion. These are sometimes called **cryptic pockets**. If AlphaFold predicts only the average or most stable structure the pocket may never appear, and researchers may miss important drug targets.
+
+Another limitation is that AlphaFold often predicts almost the same structure for a normal protein, and a mutated disease-causing version of it. Disease may come from altered flexibility, or altered probabilities of certain conformations, and not necessarily from a large visible structural change. The issue is that static prediction misses much of this.
+
+To make it more complex, some proteins do not have one stable structure at all. These are called **intrinsically disordered proteins (IDPs)**, or proteins with intrinsically disordered regions (IDRs).
+Instead of folding into one stable shape, they exist as constantly changing ensembles of conformations.
+
+AlphaFold was trained largely on the Protein Data Bank (PDB): a database dominated by proteins with stable experimentally resolved structures.
+
+As a result, when AlphaFold tries predicting the structure of IDPs, it may produce low-confidence predictions, fragmented structures, or artificially ordered regions. This is not a niche problem. Disordered proteins are heavily involved in cell signalling, regulation, gene expression, neurodegenerative diseases, cancer, etc.
+
+So some of the biologically most important proteins are precisely the ones hardest to model with static prediction methods.
+
+### 4. Predicting protein complexes and interactions
+
+Many proteins do not work alone. They interact with other proteins, DNA, RNA, membranes, etc.
+Understanding these interactions is often more important than knowing the isolated protein structure. 
+
+Many proteins behave differently depending on pH, salt concentration, membrane environment, etc. AlphaFold predictions omit this context, but it may fundamentally alter the protein structure or function.
+
+Moreover, predicting how two proteins dock, how their flexible interfaces behave, or how transient interactions (extremely weak and temporary) form between them is vastly harder. AlphaFold-Multimer improved this area, but performance is still less reliable than for single proteins.
+
+### 5. AI predictions still require experiments
+
+A common misunderstanding is that “AlphaFold replaced experimental biology.” But this idea is wrong.
+
+Experimental methods (X-ray crystallography, cryo-electron microscopy, NMR spectroscopy, etc.) remain essential, because experiments provide validation, dynamics, and biological context.
+
+An AlphaFold prediction is a highly informed model, but not a direct physical observation.
+Researchers therefore still validate predictions experimentally, especially in drug design, disease research, and biotechnology.
+
+### 6. Structure does not automatically explain function
+
+Another crucial point is that knowing a structure does **not** automatically explain what a protein does.
+
+Two proteins may have similar structures, but different biological roles or huge functional differences.
+
+Protein function often depends on dynamics and environment. So the bigger challenge is becoming to understand how proteins behave inside living systems, not simply the shape they have.
+
+### The next major challenge
+
+The new challenge is predicting full ensembles of protein conformations. This is much harder than predicting one structure. One major reason is that there is no equivalent of the Protein Data Bank for protein dynamics.
+
+Researchers lack massive standardized datasets of protein motions, consistent ensemble representations, and high-resolution dynamic measurements.
+
+This makes training AI systems for dynamics much more difficult.
+
+Sources:
+https://onlinelibrary.wiley.com/doi/full/10.1002/qub2.70035
+https://pmc.ncbi.nlm.nih.gov/articles/PMC11892350/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10011655/
 
 ## AI Revolution
 https://pmc.ncbi.nlm.nih.gov/articles/PMC11413381/
