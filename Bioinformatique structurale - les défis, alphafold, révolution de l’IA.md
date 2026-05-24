@@ -1,7 +1,6 @@
 - structure 3D protéines
 - Alphafold
 - Révolution de l’IA en bioinformatique
-- prompt can you please summarize and explain the principles of the technique explained in this paper in an understandable way?
 
 - Livrables :
 	- Présentation de 15 minutes
