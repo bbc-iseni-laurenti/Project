@@ -267,7 +267,7 @@ Structure finale
 
 AlphaFold a été entraîné sur des structures résolues expérimentalement issues de la PDB, en utilisant des bases de données évolutives pour les MSA, et des millions de séquences.
 
-Le nombre exact de paramètres du modèle n’est pas indiqué dans l’article principal, mais des estimations issues d’analyses et d’implémentations ouvertes situent AlphaFold2 autour de **90 à 100 millions de paramètres** pour le modèle principal.
+Le nombre exact de paramètres du modèle n’est pas indiqué dans l’article principal, mais des estimations issues d’analyses et d’implémentations ouvertes situent AlphaFold2 autour de **90 à 100 millions de paramètres** pour le modèle principal (97 millions de paramètres selon https://arxiv.org/html/2404.11068v1).
 
 Le réseau apprend des contraintes géométriques, des interactions entre résidus et des motifs statistiques de repliement sans mémoriser directement les structures, mais en apprenant leurs régularités.
 
@@ -435,3 +435,8 @@ Beaucoup de protéines ne sont résolues que **partiellement** : même lorsqu’
 La PDB contient des **structures mesurées expérimentalement**. En parallèle, les bases de données AlphaFold contiennent aujourd’hui **plus de 200 millions de structures prédites**, mais ce sont des prédictions computationnelles, pas des observations directes.
 
 Nous avons donc aujourd’hui une couverture expérimentale relativement limitée, mais une couverture prédictive immense. Le défi se déplace désormais vers la validation des prédictions, la compréhension de la dynamique, et la connexion entre structure et fonction biologique.
+
+## Pour aller plus loin
+
+Vidéo documentaire sur AlphaFold et DeepMind: https://share.google/mjTa3bpnbsGMsNEfI.
+Assez mainstream, pas très scientifique, un peu marqueteur, mais quand même intéressant.
