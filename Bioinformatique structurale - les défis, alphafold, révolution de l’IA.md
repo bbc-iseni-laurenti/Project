@@ -273,7 +273,7 @@ Le réseau apprend des contraintes géométriques, des interactions entre résid
 
 Avant AlphaFold, de nombreux systèmes prédisaient d’abord les contacts entre acides aminés, puis construisaient séparément la structure, puis la raffinaient séparément. AlphaFold a unifié tout cela dans une architecture de bout en bout. Cela a permis au réseau d’apprendre conjointement l’évolution, la géométrie, les contraintes de repliement et la génération de structure.
 
-AlphaFold a été révolutionnaire. La percée ne venait pas d’un seul élément, mais de la combinaison du deep learning, de l’information évolutive, des mécanismes d’attention, du raisonnement géométrique, du raffinement itératif et de l’entraînement de bout en bout. Ensemble, ces éléments ont produit un saut spectaculaire de précision lors de la compétition CASP14. L’article principal sur AlphaFold rapporte une précision proche de l’expérimental pour de nombreuses cibles.
+AlphaFold a été révolutionnaire. La percée ne venait pas d’un seul élément, mais de la combinaison du deep learning, de l’information évolutive, des mécanismes d’attention, du raisonnement géométrique, du raffinement itératif et de l’entraînement de bout en bout. Ensemble, ces éléments ont produit un saut spectaculaire de précision lors de la compétition du 14ᵉ concours CASP (Critical Assessment of Structure Prediction) ou CASP14. L’article principal sur AlphaFold rapporte une précision proche de l’expérimental pour de nombreuses cibles.
 
 En résumé :
 
@@ -283,6 +283,8 @@ En résumé :
 4. Les mécanismes d’attention capturent les interactions à longue distance.
 5. Le modèle prédit directement les coordonnées 3D de bout en bout.
 6. Le recycling améliore la structure de manière itérative.
+
+Petite précision : bien que le modèle **AlphaFold1** ait obtenu la première place au classement général du CASP13 en décembre 2018, il n’était pas jugé suffisamment précis pour être réellement exploitable par les chercheurs. C’est **AlphaFold2** qui a atteint, lors du **CASP14**, un niveau de précision bien supérieur à toutes les autres méthodes, devenant ainsi un outil extrêmement puissant pour la recherche en biologie.
 
 Sources:
 https://pmc.ncbi.nlm.nih.gov/articles/PMC8371605/
