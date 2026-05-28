@@ -9,370 +9,388 @@
 	
 https://docs.google.com/presentation/d/18JIR0T6AC7BA6xkrJQSpcKlwdzln7SNlVQrA-vwR4J4/edit?slide=id.g99f2f57a71_0_217#slide=id.g99f2f57a71_0_217
 
-## What is structural bioinformatics?
+*Au début du cours, on va juste introduire le concept de bio-informatique structurale.*
+## Qu'est-ce que la bio-informatique structurale ?
 
-Structural bioinformatics is a branch of bioinformatics that combines biology, chemistry, and computational science, and focuses on the analysis and prediction of the three-dimensional structures of biological macromolecules, such as proteins, RNA, and DNA.
+La bio-informatique structurale est une branche de la bio-informatique qui associe la biologie, la chimie et l'informatique, et qui se concentre sur l'analyse et la prédiction des structures tridimensionnelles des macromolécules biologiques, telles que les protéines, l'ARN et l'ADN.
 
-Structural bioinformatics, for example, plays a vital role in drug design by enabling the identification of potential drug targets and molecules that can interact specifically with these targets. Structural bioinformatics can also help identify structural abnormalities in proteins that can be linked to diseases, leading to better diagnostic and therapeutic strategies. 
+La bio-informatique structurale joue par exemple un rôle essentiel dans la conception de médicaments en permettant l'identification de cibles thérapeutiques potentielles et de molécules capables d'interagir spécifiquement avec ces cibles. Elle peut également aider à identifier des anomalies structurelles dans les protéines pouvant être liées à des maladies, ce qui permet d'élaborer de meilleures stratégies diagnostiques et thérapeutiques.
+ 
+Dans ce cours, nous nous concentrerons en particulier sur la prédiction des structures protéiques.
 
-In this course, we'll focus particularly of the prediction of proteins structures.
-
-Source:
+Source : 
 [Structural bioinformatics - Wikipedia](https://en.wikipedia.org/wiki/Structural_bioinformatics)
-## Protein structure
-Proteins are the end products of the decoding process that starts with the information in cellular DNA. As workhorses of the cell, proteins compose structural and motor elements in the cell, and they serve as the catalysts for virtually every biochemical reaction that occurs in living things.
 
-The building blocks of proteins are amino acids, which are small organic molecules that consist of an alpha (central) carbon atom linked to an amino group, a carboxyl group, a hydrogen atom, and a variable component called a side chain.
+---
+
+*Après on se lance sur une petite révision de la structure des protéines, pour pouvoir comprendre plus tard les enjeux dont on va parler.*
+## La structure des protéines
+
+Les protéines sont les produits finaux du processus de décodage qui trouve son origine dans l'information contenue dans l'ADN cellulaire. Véritables moteurs de la cellule, les protéines constituent les éléments structurels et moteurs de celle-ci, et jouent le rôle de catalyseurs dans pratiquement toutes les réactions biochimiques qui se produisent chez les êtres vivants.
+
+Les éléments constitutifs des protéines sont les acides aminés, de petites molécules organiques composées d'un atome de carbone alpha (central) lié à un groupe amino, un groupe carboxyle, un atome d'hydrogène et un composant variable appelé chaîne latérale.
 
 ![[Pasted image 20260513161547.png]]
 
-Within a protein, multiple amino acids are linked together by **peptide bonds**, thereby forming a long chain. Peptide bonds are formed by a biochemical reaction that extracts a water molecule as it joins the amino group of one amino acid to the carboxyl group of a neighbouring amino acid. The linear sequence of amino acids within a protein is considered the **primary structure** of the protein.
+À l’intérieur d’une protéine, plusieurs acides aminés sont liés entre eux par des **liaisons peptidiques**, formant ainsi une longue chaîne. Les liaisons peptidiques se forment par une réaction biochimique qui extrait une molécule d’eau lorsqu’elle unit le groupe amine d’un acide aminé au groupe carboxyle d’un acide aminé voisin. La séquence linéaire des acides aminés d’une protéine constitue sa **structure primaire**.
 
-The side chains of amino acids have different chemistries. The chemistry of amino acid side chains is critical to protein structure because these side chains can bond with one another to hold a length of protein in a certain shape or conformation. Because of side chain interactions, the sequence and location of amino acids in a particular protein guides where the bends and folds occur in that protein.
+Les chaînes latérales des acides aminés possèdent des propriétés chimiques différentes. La chimie de ces chaînes latérales est essentielle à la structure des protéines, car elles peuvent interagir entre elles pour maintenir un segment de protéine dans une certaine forme ou conformation. En raison de ces interactions, la séquence et la position des acides aminés dans une protéine déterminent où se produisent les plis et les courbures.
 
-The primary structure of a protein — its amino acid sequence — drives the folding and intramolecular bonding of the linear amino acid chain, which ultimately determines the protein's unique three-dimensional shape.
+La structure primaire d’une protéine — sa séquence d’acides aminés — guide le repliement et les liaisons intramoléculaires de la chaîne linéaire, ce qui détermine finalement la forme tridimensionnelle unique de la protéine.
 
-Hydrogen bonding between amino groups and carboxyl groups in neighbouring regions of the protein chain sometimes causes certain patterns of folding to occur. Known as **alpha helices** and **beta sheets**, these stable folding patterns make up the **secondary structure** of a protein. 
+Les liaisons hydrogène entre les groupes amine et carboxyle de régions voisines de la chaîne peuvent parfois provoquer des motifs de repliement caractéristiques. Appelés **hélices alpha** et **feuillets bêta**, ces motifs stables constituent la **structure secondaire** d’une protéine.
 
-The ensemble of formations and folds in a single linear chain of amino acids — sometimes called a **polypeptide** — constitutes the **tertiary structure** of a protein. Finally, the **quaternary structure** of a protein refers to those macromolecules with multiple polypeptide chains or subunits.
+L’ensemble des formations et des plis d’une seule chaîne linéaire d’acides aminés — parfois appelée **polypeptide** — constitue la **structure tertiaire** d’une protéine. Enfin, la **structure quaternaire** désigne les macromolécules composées de plusieurs chaînes polypeptidiques ou sous-unités.
 
-As proteins fold, they test a variety of conformations before reaching their final form, which is unique and compact. Folded proteins are stabilized by thousands of noncovalent bonds between amino acids. In addition, chemical forces between a protein and its immediate environment contribute to protein shape and stability. 
+Lors du repliement, les protéines explorent différentes conformations avant d’atteindre leur forme finale, unique et compacte. Les protéines repliées sont stabilisées par des milliers de liaisons non covalentes entre acides aminés. De plus, les interactions chimiques entre une protéine et son environnement immédiat contribuent à sa forme et à sa stabilité.
 
-For example, the proteins that are dissolved in the cell cytoplasm have hydrophilic (water-loving) chemical groups on their surfaces, whereas their hydrophobic (water-averse) elements tend to be tucked inside. In contrast, the proteins that are inserted into the cell membranes display some hydrophobic chemical groups on their surface, specifically in those regions where the protein surface is exposed to membrane lipids. 
+Par exemple, les protéines dissoutes dans le cytoplasme cellulaire présentent des groupes chimiques hydrophiles (qui « aiment » l’eau) à leur surface, tandis que leurs éléments hydrophobes (qui « craignent » l’eau) ont tendance à être enfouis à l’intérieur. À l’inverse, les protéines insérées dans les membranes cellulaires exposent certains groupes hydrophobes à leur surface, notamment dans les régions en contact avec les lipides membranaires.
 
-Since the cytoplasm is a crowded place, filled with many other macromolecules capable of interacting with a partially folded protein, inappropriate associations with nearby proteins can interfere with proper folding and cause large aggregates of proteins to form in cells. Cells therefore rely on so-called **chaperone proteins** to prevent these inappropriate associations with unintended folding partners. Chaperone proteins surround a protein during the folding process, sequestering the protein until folding is complete.
+Comme le cytoplasme est un milieu très encombré, rempli d’autres macromolécules capables d’interagir avec une protéine partiellement repliée, des associations inappropriées peuvent perturber le repliement correct et entraîner la formation d’agrégats protéiques. Les cellules s’appuient donc sur des **protéines chaperonnes** pour empêcher ces interactions indésirables. Les chaperonnes entourent la protéine en cours de repliement et la séquestrent jusqu’à ce que le processus soit terminé.
 
-It is important to note, however, that fully folded proteins **are not frozen into shape**. Rather, the atoms within these proteins remain capable of making small movements.
+Il est toutefois important de noter que les protéines complètement repliées **ne sont pas figées**. Les atomes qui les composent conservent une certaine mobilité.
 
-Chaperones also assist in the refolding of proteins in cells. Folded proteins are actually fragile structures, which can easily denature, or unfold. Although many thousands of bonds hold proteins together, most of the bonds are noncovalent and fairly weak. Even under normal circumstances, a portion of all cellular proteins are unfolded. Increasing body temperature by only a few degrees can significantly increase the rate of unfolding. When this happens, repairing existing proteins using chaperones is much more efficient than synthesizing new ones. Interestingly, cells synthesize additional chaperone proteins in response to "heat shock."
+Les chaperonnes participent également au repliement **réparateur** des protéines dans la cellule. Les protéines repliées sont en réalité des structures fragiles, susceptibles de se dénaturer ou de se déplier. Bien que des milliers de liaisons maintiennent les protéines, la plupart sont non covalentes et relativement faibles. Même dans des conditions normales, une fraction des protéines cellulaires est dépliée. Une augmentation de la température corporelle de seulement quelques degrés peut accélérer fortement ce phénomène. Dans ce cas, réparer les protéines existantes grâce aux chaperonnes est bien plus efficace que d’en synthétiser de nouvelles. Fait intéressant, les cellules produisent davantage de chaperonnes en réponse au « choc thermique ».
 
-All proteins bind to other molecules in order to complete their tasks, and the precise function of a protein depends on the way its exposed surfaces interact with those molecules, so there is a strong relationship between protein structure and protein function. The 3D shape of the protein determines the actions it can perform. Proteins with related shapes tend to interact with certain molecules in similar ways, and these proteins are therefore considered a **protein family**. The proteins within a particular family tend to perform similar functions within the cell.
+Toutes les protéines se lient à d’autres molécules pour accomplir leurs fonctions, et la fonction précise d’une protéine dépend de la manière dont ses surfaces exposées interagissent avec ces molécules. Il existe donc un lien étroit entre la structure et la fonction des protéines. La forme 3D d’une protéine détermine les actions qu’elle peut accomplir. Les protéines ayant des formes similaires ont tendance à interagir de manière comparable avec certains types de molécules ; elles constituent alors une **famille de protéines**. Les protéines d’une même famille remplissent généralement des fonctions similaires dans la cellule.
 
-Knowing the precise 3D shape of a protein allows scientists to understand how diseases occur and design highly targeted drugs or vaccines that fit into those specific molecular shapes.
+Connaître la forme 3D exacte d’une protéine permet aux scientifiques de comprendre comment certaines maladies apparaissent et de concevoir des médicaments ou des vaccins très ciblés, adaptés à ces formes moléculaires spécifiques.
 
-Even though proteins are considered macromolecules, they are too small to visualize, even with a microscope. So, scientists must use indirect methods to figure out what they look like and how they are folded.
+Bien que les protéines soient considérées comme des macromolécules, elles sont trop petites pour être visualisées, même au microscope. Les scientifiques doivent donc utiliser des méthodes indirectes pour déterminer leur apparence et leur mode de repliement.
 
 Source:
 https://www.nature.com/scitable/topicpage/protein-structure-14122136/
 
+*Ici on introduit simplement la base de donnée principale pour le stockage de structures des protéines, qui sera aussi utile plus tard.*
 ## PDB
 
-The **Protein Data Bank (PDB)** is the global, freely accessible digital archive that stores three-dimensional (3D) structural data for large biological molecules, such as proteins, DNA, and RNA.
-It was founded in the 1970s, and since then it serves as a foundational resource for biology, medicine, and drug discovery by allowing researchers to view exactly how these essential molecules are shaped and how they function. 
+La **Protein Data Bank (PDB)** est l’archive numérique mondiale, librement accessible, qui stocke les données tridimensionnelles (3D) des grandes molécules biologiques, telles que les protéines, l’ADN et l’ARN. Elle a été fondée dans les années 1970 et constitue depuis une ressource fondamentale pour la biologie, la médecine et la découverte de médicaments, en permettant aux chercheurs de visualiser précisément la forme de ces molécules essentielles et de comprendre leur fonctionnement.
 
-Each entry in the PDB corresponds to a specific molecular structure. It provides exact 3D coordinates, mapping the spatial arrangement of every atom in a macromolecule. These structures are experimentally determined by scientists worldwide using techniques like X-ray crystallography, Nuclear Magnetic Resonance (NMR) spectroscopy, and Cryogenic Electron Microscopy (Cryo-EM). 
+Chaque entrée de la PDB correspond à une structure moléculaire spécifique. Elle fournit des coordonnées 3D exactes, décrivant l’agencement spatial de chaque atome d’une macromolécule. Ces structures sont déterminées expérimentalement par des scientifiques du monde entier grâce à des techniques telles que la cristallographie aux rayons X, la spectroscopie par résonance magnétique nucléaire (RMN) et la cryo‑microscopie électronique (Cryo‑EM).
 
-The archive is managed by the **wwPDB** (Worldwide Protein Data Bank), a collaborative international partnership between regional organizations in the US (RCSB), Europe (PDBe), Japan (PDBj), and the Biological Magnetic Resonance Data Bank.
+L’archive est gérée par le **wwPDB** (Worldwide Protein Data Bank), un partenariat international réunissant plusieurs organisations régionales : le RCSB aux États‑Unis, le PDBe en Europe, le PDBj au Japon, ainsi que la Biological Magnetic Resonance Data Bank.
 
 Sources:
 https://www.nsf.gov/impacts/protein-data-bank
 https://pdb101.rcsb.org/learn/paper-models
 
-## Some methods used to study protein structures
-#### X-ray crystallography
+---
+## Quelques méthodes utilisées pour étudier les structures protéiques
+#### Cristallographie aux rayons X
 
-**X-ray crystallography** is a classic technique used to determine the 3D atomic structure of proteins and other biomolecules. This method produced a huge fraction of the structures in the Protein Data Bank, before cryo-EM, about which we will talk about after, became dominant.
+La **cristallographie aux rayons X** est une technique classique utilisée pour déterminer la structure atomique 3D des protéines et d’autres biomolécules. Avant l’avènement de la cryo‑EM — dont nous parlerons ensuite — cette méthode a produit une immense partie des structures présentes dans la Protein Data Bank.
 
-X-ray crystallography was first applied to solve and map 3D protein structures in the **late 1950s**. Before this, the technique could only define smaller, non-protein molecules like amino acids and penicillin.
+La cristallographie aux rayons X a été appliquée pour la première fois à la résolution de structures protéiques en **trois dimensions à la fin des années 1950**. Avant cela, la technique ne permettait de déterminer que des molécules plus petites, non protéiques, comme les acides aminés ou la pénicilline.
 
-The central idea is to shine X-rays through a crystal made of many identical protein molecule. The X-rays scatter in patterns that contain information about the protein’s 3D structure.
+L’idée centrale consiste à faire passer des rayons X à travers un cristal constitué de nombreuses copies identiques d’une même protéine. Les rayons X se diffusent selon des motifs qui contiennent l’information sur la structure 3D de la protéine.
 
-The first step is to purify the protein, so to get lots of the same protein, extremely pure, stable, and concentrated, because every molecule in the crystal must align consistently.
+La première étape consiste à purifier la protéine, afin d’obtenir une grande quantité de la même molécule, extrêmement pure, stable et concentrée, car toutes les molécules du cristal doivent s’aligner de manière cohérente.
 
-Then we need to grow a crystal, because a single protein scatters X-rays too weakly. Crystallization is one of the hardest parts, often the bottleneck of the method. The principle of crystallisation is to take a solution of the sample at high concentration and induce it to come out of solution: under the correct conditions crystals will grow. In this process, the protein molecules are coaxed into forming an ordered structure where they are all aligned similarly. A crystal contains trillions of identical copies, arranged periodically. That repetition amplifies the diffraction signal enormously.
+Ensuite, il faut faire croître un cristal, car une seule protéine diffuse trop faiblement les rayons X. La cristallisation est l’une des étapes les plus difficiles, souvent le véritable goulot d’étranglement de la méthode. Le principe consiste à prendre une solution très concentrée de la protéine et à l’amener à sortir de solution : dans les bonnes conditions, des cristaux se forment. Durant ce processus, les molécules de protéine sont amenées à s’organiser en une structure ordonnée où elles sont toutes alignées de manière similaire. Un cristal contient des billions de copies identiques, arrangées périodiquement. Cette répétition amplifie énormément le signal de diffraction.
 
-Once we get the crystal, we can shine X-rays through the crystal. When X-rays hit electrons in the atoms, the waves scatter and interfere with each other, producing a diffraction pattern. The diffraction image is a kind of scrambled mathematical encoding of the molecule.
+Une fois le cristal obtenu, on le bombarde de rayons X. Lorsque les rayons X frappent les électrons des atomes, les ondes se diffusent et interfèrent entre elles, produisant un motif de diffraction. L’image de diffraction est une sorte de codage mathématique brouillé de la molécule.
 
-Crystallography then uses mathematics to reverse-engineer the molecule from that pattern.
+La cristallographie utilise ensuite des méthodes mathématiques pour reconstruire la molécule à partir de ce motif.
 
-After estimating the phases of the scattered waves, researchers use Fourier transforms to convert diffraction data into an electron density map. This is a blurry 3D cloud, showing where electrons probably are, and therefore where atoms likely sit. The mathematics behind is fundamentally Fourier analysis.
+Après avoir estimé les phases des ondes diffusées, les chercheurs utilisent des transformées de Fourier pour convertir les données de diffraction en une carte de densité électronique. Il s’agit d’un nuage 3D flou, indiquant où les électrons sont probablement situés, et donc où les atomes se trouvent. Les mathématiques sous‑jacentes reposent fondamentalement sur l’analyse de Fourier.
 
-Researchers then trace the protein backbone, assign amino acids, place side chains, and refine positions computationally. At first the model may be rough, but iterative refinement improves it: the model is adjusted repeatedly until predicted diffraction patterns match experimentally observed patterns. The final result becomes a 3D atomic model of the protein.
+Les chercheurs tracent ensuite l’ossature protéique, assignent les acides aminés, placent les chaînes latérales et affinent les positions par calcul. Au début, le modèle peut être approximatif, mais un raffinement itératif l’améliore : le modèle est ajusté jusqu’à ce que les motifs de diffraction prédits correspondent aux motifs observés expérimentalement. Le résultat final est un modèle atomique 3D de la protéine.
 
-Protein crystallography is difficult:
-- Crystallization is hard, and many proteins refuse to crystallize (membrane proteins, flexible proteins, large complexes)
-- X-rays damage crystals over time
+La cristallographie protéique est difficile :
+
+- la cristallisation est complexe, et de nombreuses protéines refusent de cristalliser (protéines membranaires, protéines flexibles, grands complexes)
+- les rayons X endommagent progressivement les cristaux
 
 Source:
 https://pmc.ncbi.nlm.nih.gov/articles/PMC1186895/
-#### Nuclear magnetic resonance (NMR) spectroscopy
+#### Spectroscopie par résonance magnétique nucléaire (RMN)
 
-Nuclear Magnetic Resonance (NMR) spectroscopy is a method that appeared already in the '50s, but was first applied to determine a 3D protein structure in **1984**.
+La spectroscopie par **résonance magnétique nucléaire (RMN)** est une méthode apparue dès les années 1950, mais qui n’a été appliquée pour déterminer une structure protéique 3D qu’en **1984**.
 
-The key idea is that some atomic nuclei behave like tiny magnets: if you place them in a strong magnetic field and hit them with radio waves, they absorb and re-emit energy in ways that depend on their chemical environment.
+L’idée clé est que certains noyaux atomiques se comportent comme de minuscules aimants : placés dans un champ magnétique puissant puis excités par des ondes radio, ils absorbent et réémettent de l’énergie d’une manière qui dépend de leur environnement chimique.
 
-NMR works by using a very strong magnet to align atomic nuclei, which are then disturbed by radio waves, causing them to emit signals that reveal the molecule's chemical makeup
+La RMN utilise donc un aimant très puissant pour aligner les noyaux atomiques, qui sont ensuite perturbés par des ondes radio. Ils émettent alors des signaux révélant la composition chimique de la molécule.
 
-By measuring those signals, you can infer which atoms are present, how they are connected, how molecules are folded and even how molecules move.
+En mesurant ces signaux, on peut déduire quels atomes sont présents, comment ils sont connectés, comment la molécule est repliée et même comment elle se déplace.
 
-NMR detects the exact environment of each atom within a molecule, revealing the structure, bonding, and behaviour of samples.
+La RMN détecte l’environnement exact de chaque atome dans une molécule, révélant la structure, les liaisons et le comportement des échantillons.
 
-Unlike crystallography, NMR often studies molecules in environments closer to real biological conditions.
+Contrairement à la cristallographie, la RMN permet souvent d’étudier des molécules dans des conditions proches de leur environnement biologique réel.
 
-NMR transformed chemistry because it allowed researchers to determine molecular structures non-destructively, without crystallization, often in ordinary liquid solution.
+La RMN a transformé la chimie car elle a permis de déterminer des structures moléculaires de manière non destructive, sans cristallisation, souvent en solution liquide ordinaire.
 
-NMR is especially powerful for small-to-medium proteins.
+La RMN est particulièrement puissante pour les protéines petites à moyennes.
 
 Source:
 https://www.sciencedirect.com/topics/materials-science/nuclear-magnetic-resonance-spectroscopy
-#### Cryogenic electron microscopy (cryo-EM)
+#### Cryo‑microscopie électronique (cryo‑EM)
 
-**Cryo-electron microscopy (cryo-EM)** is the technique that has revolutionized structural biology over the last decade. Even though already between 1968 and 1990 the initial mathematical and computational techniques were developed to calculate 3D structural models from electron microscope images, only between 2012 and 2015 the "Resolution Revolution" occurred, bringing the technology to near-atomic resolution.
+La **cryo‑microscopie électronique (cryo‑EM)** est la technique qui a révolutionné la biologie structurale au cours de la dernière décennie. Bien que les bases mathématiques et informatiques permettant de reconstruire des modèles 3D à partir d’images de microscopie électronique aient été développées entre 1968 et 1990, c’est seulement entre 2012 et 2015 que la « révolution de la résolution » a eu lieu, amenant la technologie à une résolution quasi atomique.
 
-Cryo-EM is now one of the main ways scientists determine the 3D structures of: proteins, ribosomes, viruses, membrane complexes, and massive molecular machines.
+La cryo‑EM est aujourd’hui l’une des principales méthodes utilisées pour déterminer les structures 3D des protéines, ribosomes, virus, complexes membranaires et gigantesques machines moléculaires.
 
-It became famous because it helped solve structures that were extremely difficult for X-ray crystallography, and sometimes impossible for NMR.
+Elle est devenue célèbre car elle a permis de résoudre des structures extrêmement difficiles pour la cristallographie aux rayons X, et parfois impossibles pour la RMN.
 
-Cryo-EM solved one of the biggest problems in structural biology: crystals are no longer needed.
+La cryo‑EM a résolu l’un des plus grands problèmes de la biologie structurale : il n’est plus nécessaire de cristalliser les molécules.
 
-The central idea of cryo-EM is, instead of crystallizing molecules, to rapidly freeze them in a thin layer of ice and directly image many individual particles with an electron microscope.
-Then, computational algorithms combine thousands or millions of noisy 2D images into a high-resolution 3D structure. So cryo-EM is essentially the computational 3D reconstruction from electron scattering images.
+L’idée centrale de la cryo‑EM est de geler très rapidement les molécules dans une fine couche de glace, puis d’imager directement de nombreuses particules individuelles au microscope électronique. Ensuite, des algorithmes combinent des milliers ou des millions d’images 2D bruitées pour reconstruire une structure 3D haute résolution. La cryo‑EM est donc essentiellement une reconstruction 3D computationnelle à partir d’images issues de la diffusion d’électrons.
 
-First, researchers purify the molecule of interest, like a protein complex: a tiny droplet is placed on a microscopic grid. 
+D’abord, les chercheurs purifient la molécule d’intérêt, par exemple un complexe protéique : une minuscule goutte est déposée sur une grille microscopique.
 
-Next, it comes the “vitrification”: the rapid freezing. The sample is plunged into liquid ethane at extremely low temperatures. The water freezes so rapidly that it forms **vitreous ice**, that preserves molecules close to their natural state. This kind of ice, unlike the normal one, traps molecules in place without forming damaging crystals, that would scatter electrons badly and distort images. 
+Ensuite vient la **vitrification**, le gel ultra‑rapide. L’échantillon est plongé dans de l’éthane liquide à très basse température. L’eau gèle si vite qu’elle forme de la **glace vitreuse**, qui préserve les molécules dans un état proche de leur état naturel. Ce type de glace, contrairement à la glace ordinaire, piège les molécules sans former de cristaux qui diffuseraient les électrons de manière chaotique et dégraderaient les images.
 
-Then, the sample is analysed: instead of light, the microscope uses a beam of electrons. Electrons are used because their wavelengths are extremely small. That allows near-atomic resolution imaging. As electrons pass through the frozen sample they scatter off atoms and the detector records the resulting image. Researchers use very low electron doses, to avoid destroying the sample via radiation damage. Cryo-EM constantly balances information collection and sample destruction: this trade-off is central to the technique. 
+Puis l’échantillon est analysé : au lieu de lumière, le microscope utilise un faisceau d’électrons. Les électrons ont une longueur d’onde extrêmement petite, permettant une imagerie proche de la résolution atomique. En traversant l’échantillon gelé, ils se diffusent sur les atomes et le détecteur enregistre l’image résultante. Les chercheurs utilisent des doses d’électrons très faibles pour éviter d’endommager l’échantillon. La cryo‑EM repose sur un équilibre délicat entre collecte d’information et destruction du signal : ce compromis est central dans la technique.
 
-The side effect of using very low electron doses is that resulting images are incredibly noisy and blurry : a single image often barely resembles a molecule. So, instead of relying on one image, cryo-EM uses hundreds of thousands or millions of particles of the same molecule, frozen in different orientations. Averaging them together dramatically improves signal-to-noise ratio.
+L’effet secondaire de ces faibles doses est que les images obtenues sont extrêmement bruitées et floues : une seule image ressemble à peine à une molécule. La cryo‑EM utilise donc des centaines de milliers ou des millions de particules identiques, figées dans différentes orientations. Leur moyenne améliore drastiquement le rapport signal‑bruit.
 
-The reconstruction step relies heavily on Fourier transforms and statistical averaging. Each 2D image is treated as a projection of the 3D object from a particular angle. By combining enough projections, algorithms infer the 3D structure and produces an electron density map.
+La reconstruction repose fortement sur les transformées de Fourier et l’agrégation statistique. Chaque image 2D est traitée comme une projection de l’objet 3D selon un angle particulier. En combinant suffisamment de projections, les algorithmes infèrent la structure 3D et produisent une carte de densité électronique.
 
-Finally, researchers fit protein chains into the density map, assign amino acids and refine atomic positions to get the final molecular structure.
+Enfin, les chercheurs ajustent les chaînes protéiques dans la carte de densité, assignent les acides aminés et affinent les positions atomiques pour obtenir la structure finale.
 
-For decades, X-ray crystallography dominated structural biology. Cryo-EM initially had relatively poor resolution, but several breakthroughs (direct electron detectors lead to improvement in image quality, better image-processing algorithms lead to massive gains in reconstruction accuracy, increased computational power enabled large-scale averaging and classification) changed everything. Finally, Cryo-EM achieved near-atomic resolution for many complexes, becoming revolutionary.
+Pendant des décennies, la cristallographie aux rayons X a dominé la biologie structurale. La cryo‑EM avait initialement une résolution médiocre, mais plusieurs percées — détecteurs d’électrons directs améliorant la qualité des images, algorithmes de traitement plus performants, puissance de calcul accrue permettant des moyennes massives — ont tout changé. La cryo‑EM a finalement atteint une résolution quasi atomique pour de nombreux complexes, devenant révolutionnaire.
 
-However, despite the progress made in experimental techniques, determining protein structure experimentally is inherently time and labour-consuming, and involves many troubleshooting steps. As a result, the number of known protein sequences has always been greater than the number of available protein structures. In January 2024, the number of experimental structures available in the PDB was slightly over 215,000, in comparison to the staggering ~250 million protein sequences available through UniProt.
+Cependant, malgré les progrès des techniques expérimentales, déterminer une structure protéique reste intrinsèquement long, exigeant et rempli d’étapes de dépannage. Par conséquent, le nombre de séquences protéiques connues a toujours largement dépassé le nombre de structures disponibles. En janvier 2024, un peu plus de 215 000 structures expérimentales étaient disponibles dans la PDB, contre environ **250 millions** de séquences protéiques répertoriées dans UniProt.
 
-AlphaFold, as explained in following sections, revolutionised the field by providing an effective way to predict highly accurate protein structures.
+AlphaFold, comme expliqué dans les sections suivantes, a révolutionné le domaine en offrant un moyen efficace de prédire des structures protéiques très précises.
 
 Source:
 https://pmc.ncbi.nlm.nih.gov/articles/PMC3537914/
 
-## The protein folding problem
+---
+## Le problème du repliement des protéines
 
-Short for "protein structure prediction problem". 
-The challenge is: can we predict the final 3D structure from the amino acid sequence alone?
+Abréviation de « problème de prédiction de la structure des protéines ». Le défi est le suivant : peut‑on prédire la structure 3D finale d’une protéine à partir de sa seule séquence d’acides aminés ?
 
-In 2008: paper https://pmc.ncbi.nlm.nih.gov/articles/PMC2680823/
+En 2008 : papier https://pmc.ncbi.nlm.nih.gov/articles/PMC2680823/
 
 *Structure genomics is probably one of the most noteworthy efforts in protein structure determination, which aims to obtain 3D models of all proteins by an optimized combination of experimental structure solution and computer-based structure prediction.*
 
 *The crucial problems/efforts in the field of protein structure prediction include: first, for the sequences of similar structures in PDB (especially those of weakly/distant homologous relation to the target), how to identify the correct templates and how to refine the template structure closer to the native; second, for the sequences without appropriate templates, how to build models of correct topology from scratch.*
 
-Before the deep-learning revolution predicting protein folding was a very hard problem.
-There were two major approaches:
-1. **Template-based modeling (TBM)**  
-    If a similar protein structure already exists in the Protein Data Bank (PDB), you can use it as a scaffold/template.
-2. **Free modeling / ab initio folding**  
-    If no similar structure exists, you try to predict the fold from physics/statistics alone.
+Avant la révolution du deep learning, prédire le repliement des protéines était un problème extrêmement difficile. Deux grandes approches existaient :
 
-By 2008, template-based methods were becoming fairly effective for many proteins. But truly novel folds remained extremely difficult. 
+1. **Modélisation basée sur des gabarits (Template‑Based Modeling, TBM)** Si une structure protéique similaire existait déjà dans la Protein Data Bank (PDB), on pouvait l’utiliser comme squelette ou modèle.
+2. **Modélisation libre / repliement ab initio** Si aucune structure similaire n’existait, il fallait tenter de prédire le repliement uniquement à partir de la physique ou de statistiques.
 
-Free modeling was considered one of the hardest problems in computational biology : researchers were trying to predict a protein’s 3D structure from sequence alone, without relying on a known similar structure.
+En 2008, les méthodes basées sur des gabarits devenaient assez efficaces pour de nombreuses protéines. Mais les repliements vraiment nouveaux restaient extrêmement difficiles.
 
-The core difficulties came from several interconnected problems.
+La modélisation libre était considérée comme l’un des problèmes les plus difficiles de la biologie computationnelle : il s’agissait de prédire la structure 3D d’une protéine uniquement à partir de sa séquence, sans s’appuyer sur une structure connue.
 
-The first problem was that the conformational search space was astronomically large. A protein chain can rotate around many chemical bonds. Therefore, even a small protein has an enormous number of possible 3D conformations. Proteins fold quickly in nature, but a brute-force computational search through all possible conformations would take effectively forever. This prevents exhaustive exploration of all conformations. Researchers therefore had to use heuristics, like Monte Carlo sampling ([The Concise Guide to Monte Carlo Simulation](https://www.statology.org/the-concise-guide-to-monte-carlo-simulation/)) and simulated annealing ([Simulated Annealing Explained | Baeldung on Computer Science](https://www.baeldung.com/cs/simulated-annealing)), but these methods could still get trapped in bad local minima.
- 
-Another problem was that the physics models were imperfect. Free modeling relied heavily on approximating the physical forces governing proteins, like hydrogen bonds, van der Waals interactions, hydrophobic effects, entropy, etc. The problem is that accurately modeling all these interactions is extremely difficult, and even small inaccuracies could lead to a wrong structure.
+Les difficultés fondamentales venaient de plusieurs problèmes interconnectés.
 
-One more problem was that long-range interactions were difficult to infer. Amino acids far apart in sequence may become neighbours in 3D space. Predicting these long-range contacts was extremely difficult.
+La première difficulté était que l’espace de recherche conformationnel était astronomiquement grand. Une chaîne protéique peut tourner autour de nombreux liens chimiques. Ainsi, même une petite protéine possède un nombre gigantesque de conformations 3D possibles. Les protéines se replient rapidement dans la nature, mais une recherche informatique exhaustive prendrait un temps pratiquement infini. Cela empêche toute exploration complète de l’espace des conformations. Les chercheurs devaient donc utiliser des heuristiques, comme l’échantillonnage Monte Carlo ([The Concise Guide to Monte Carlo Simulation](https://www.statology.org/the-concise-guide-to-monte-carlo-simulation/?utm_source=copilot.com "www.statology.org")) ou le recuit simulé ([Simulated Annealing Explained | Baeldung on Computer Science](https://www.baeldung.com/cs/simulated-annealing?utm_source=copilot.com "www.baeldung.com")), mais ces méthodes pouvaient encore se retrouver piégées dans de mauvais minima locaux.
 
-An easier task was Template-based modeling. Finding similar structures was not too hard anymore: many proteins already had distant structural relatives in the PDB, so template detection became fairly mature and more feasible.
+Un autre problème était que les modèles physiques étaient imparfaits. La modélisation libre reposait fortement sur l’approximation des forces physiques qui gouvernent les protéines : liaisons hydrogène, interactions de van der Waals, effets hydrophobes, entropie, etc. Le problème est que modéliser précisément toutes ces interactions est extrêmement difficile, et même de petites erreurs pouvaient conduire à une structure incorrecte.
 
-The new challenge became improving imperfect templates, modeling loops and side chains accurately. Structure refinement was the hardest open problem: researchers could often get “roughly correct” structures, but not highly accurate atomic models.
+Un autre défi était que les interactions à longue distance étaient difficiles à inférer. Des acides aminés très éloignés dans la séquence peuvent devenir voisins dans l’espace 3D. Prédire ces contacts à longue portée était extrêmement difficile.
 
-Small proteins (<100–150 residues), could sometimes be folded close to atomic accuracy, but scaling remained extremely hard. This severely limited the ability to assemble the correct global fold.
+La tâche la plus simple était la modélisation basée sur des gabarits. Trouver des structures similaires n’était plus si difficile : de nombreuses protéines avaient déjà des parents structurels éloignés dans la PDB, donc la détection de gabarits était devenue assez mature et faisable.
 
-Many of these limitations were dramatically improved by DeepMind’s AlphaFold.   
+Le nouveau défi était d’améliorer les gabarits imparfaits, de modéliser correctement les boucles et les chaînes latérales. Le raffinement structurel était le problème ouvert le plus difficile : les chercheurs pouvaient souvent obtenir des structures « à peu près correctes », mais pas des modèles atomiques très précis.
+
+Les petites protéines (<100–150 acides aminés) pouvaient parfois être repliées avec une précision proche de l’échelle atomique, mais passer à des protéines plus grandes restait extrêmement difficile. Cela limitait fortement la capacité à reconstruire le repliement global correct.
+
+Beaucoup de ces limitations ont été profondément transformées par AlphaFold de DeepMind.   
 
 Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC2680823/
 
+---
 ## CASP
 
-**CASP (Critical Assessment of Structure Prediction)** is a worldwide biennial community experiment that evaluates computational methods for predicting the three-dimensional (3D) structure of proteins from their amino acid sequences. It is the benchmark competition where researchers predict protein structures before experimental structures are released, so it is also the testing ground for validating Artificial Intelligence (AI) and computational tools in structural biology.
+**CASP (Critical Assessment of Structure Prediction)** est une expérience communautaire mondiale, organisée tous les deux ans, qui évalue les méthodes computationnelles de prédiction de la structure tridimensionnelle (3D) des protéines à partir de leur séquence d’acides aminés. C’est la compétition de référence où les chercheurs prédisent des structures protéiques avant que les structures expérimentales correspondantes ne soient rendues publiques. CASP est donc aussi le terrain d’essai pour valider les outils d’intelligence artificielle (IA) et les méthodes computationnelles en biologie structurale.
 
-CASP is basically the “Olympics of protein structure prediction.” Researchers are given amino acid sequences for proteins whose structures have been experimentally solved but not yet publicly released. The challenge is to predict the 3D structure computationally, before the true answer is revealed. Then predictions are compared against reality.
+CASP est en quelque sorte les « Jeux olympiques de la prédiction de structure protéique ». Les chercheurs reçoivent des séquences d’acides aminés de protéines dont la structure a été résolue expérimentalement mais pas encore publiée. Le défi est de prédire la structure 3D avant que la structure réelle ne soit révélée. Les prédictions sont ensuite comparées à la structure expérimentale.
 
-CASP14 became historic because AlphaFold2 achieved accuracy close to experimental methods for many proteins. Before this protein structure prediction was considered one of biology’s hardest open problems. After CASP14, many scientists felt the field had fundamentally changed.
+CASP14 est devenu historique parce qu’AlphaFold2 a atteint une précision proche de celle des méthodes expérimentales pour de nombreuses protéines. Avant cela, la prédiction de structure protéique était considérée comme l’un des problèmes ouverts les plus difficiles de la biologie. Après CASP14, beaucoup de scientifiques ont estimé que le domaine avait fondamentalement changé.
 
 Sources:
 https://pmc.ncbi.nlm.nih.gov/articles/PMC8726744/
 
+---
 ## AlphaFold 
 
 *Predicting the three-dimensional structure that a protein will adopt based solely on its amino acid sequence \[...\] has been an important open research problem for more than 50 years. Despite recent progress, existing methods fall far short of atomic accuracy, especially when no homologous structure is available. Here we provide the first computational method that can regularly predict protein structures with atomic accuracy even in cases in which no similar structure is known.*
 
-AlphaFold was born as the evolution of many previous models built with Reinforcement Learning with the objective of learning how to play games (like chess, Go, StarCraft, etc.) and win adversaries. AlphaFold is the algorithm DeepMind wanted to create to address and solve the protein folding problem.
+AlphaFold est né comme l’évolution de nombreux modèles précédents construits avec l’apprentissage par renforcement, dont l’objectif était d’apprendre à jouer à des jeux (comme les échecs, le Go, StarCraft, etc.) et à battre des adversaires. AlphaFold est l’algorithme que DeepMind voulait créer pour s’attaquer au problème du repliement des protéines et le résoudre.
 
-AlphaFold does **not** simulate folding atom-by-atom like molecular physics software.
+AlphaFold **ne** simule **pas** le repliement atome par atome comme le font les logiciels de physique moléculaire.
 
-Instead, it learns patterns from known protein structures, evolutionary history, huge protein databases and statistical regularities.
+À la place, il apprend des motifs à partir des structures protéiques connues, de l’histoire évolutive, d’immenses bases de données de protéines et de régularités statistiques.
 
-The central idea is that evolution contains structural information. If two amino acids mutate together across evolution, they are often physically close in 3D space. This is called **co-evolution**. AlphaFold learns these patterns automatically.
+L’idée centrale est que l’évolution contient de l’information structurelle. Si deux acides aminés mutent ensemble au cours de l’évolution, ils sont souvent physiquement proches dans l’espace 3D. C’est ce qu’on appelle la **co‑évolution**. AlphaFold apprend automatiquement ces motifs.
 
-The system uses two inputs:
-1. The raw amino acid sequence
-2. Multiple Sequence Alignment (MSA): basically evolutionary memory extracted from millions of years of biology. Researchers gather many related proteins from evolution. By comparing thousands of related sequences, AlphaFold can detect conserved regions, correlated mutations, and evolutionary constraints. 
+Le système utilise deux types d’entrées :
 
-The network is end-to-end: from the sequence and MSA, AlphaFold directly predicts the 3D coordinates of atoms.
+1. La séquence brute d’acides aminés
+2. Un alignement multiple de séquences (MSA) : en pratique, une mémoire évolutive issue de millions d’années de biologie. Les chercheurs rassemblent de nombreuses protéines apparentées. En comparant des milliers de séquences homologues, AlphaFold peut détecter des régions conservées, des mutations corrélées et des contraintes évolutives.
 
-The architecture of AlphaFold introduces several innovations.
+Le réseau est de bout en bout : à partir de la séquence et du MSA, AlphaFold prédit directement les coordonnées 3D des atomes.
 
-AlphaFold creates and stores learned internal representations (embeddings) of sequence information and pairwise residue relationships. 
-Sequence information means information about each residue (like its biochemical properties) across many aligned evolutionary sequences. We can summarize it as: what we know about this amino acid and its evolution.
-AlphaFold also keeps information for every pair of residues, a representation that tries to capture their distance, orientations, possible contact, and geometric constraints. Here, the information tries to answer the question: how are these two amino acids related in 3D space? These representations are repeatedly updated.
+L’architecture d’AlphaFold introduit plusieurs innovations.
 
-(What is a residue? A **residue** is the part of amino acid that remains after it has been incorporates into a polypeptide chain through a peptide bond. When two amino acids join, a condensation reaction occurs, releasing a water molecule. The remaining structure of the amino acid, minus the hydrogen and oxygen atoms lost during this reaction, is calles a residue. Each residue retains its side chain, which carries the chemical properties unique to that amino acid).
+AlphaFold crée et stocke des représentations internes apprises (embeddings) de l’information de séquence et des relations entre paires de résidus. L’information de séquence correspond à ce que l’on sait sur chaque résidu (comme ses propriétés biochimiques) à travers de nombreuses séquences alignées (MSA). On peut résumer cela comme : ce que nous savons sur cet acide aminé et son histoire évolutive. AlphaFold maintient aussi une représentation pour chaque paire de résidus, qui tente de capturer leur distance, leur orientation, leurs contacts possibles et leurs contraintes géométriques. Cette représentation cherche à répondre à la question : comment ces deux acides aminés sont‑ils liés dans l’espace 3D ? Ces représentations sont mises à jour de manière répétée.
 
-One of the most important innovations is the central block: the Evoformer. This is a deep neural network block that processes evolutionary information, exchanges information between residues using attention mechanisms similar to those in Tranformers, and updates pairwise interactions. Simplified, information about individual amino acids in the sequence and information about relationships between pairs of amino acids are repeatedly exchanged in an iterative process that allows the network to progressively infer:
-- which residues interact,
-- the approximate geometry,
-- the global fold organization.
+(Qu’est‑ce qu’un résidu ? Un **résidu** est la partie d’un acide aminé qui reste après son incorporation dans une chaîne polypeptidique via une liaison peptidique. Lorsque deux acides aminés s’unissent, une réaction de condensation se produit, libérant une molécule d’eau. La structure restante de l’acide aminé, moins les atomes perdus lors de cette réaction, est appelée résidu. Chaque résidu conserve sa chaîne latérale, qui porte les propriétés chimiques propres à cet acide aminé.)
 
-The Evoformer repeatedly updates the MSA representation and the pair representation, using attention mechanisms. Attention helps the model learn long-range interactions and global dependencies. This is critical because proteins contain interactions between distant residues. Without attention, capturing those global relationships would be much harder. 
+L’une des innovations les plus importantes est le bloc central : l’Evoformer. C’est un bloc de réseau neuronal profond qui traite l’information évolutive, échange de l’information entre résidus via des mécanismes d’attention similaires à ceux des Transformers, et met à jour les interactions entre paires. De manière simplifiée, l’information sur les acides aminés individuels et l’information sur les relations entre paires d’acides aminés sont échangées de manière itérative, permettant au réseau d’inférer progressivement :
 
-In AlphaFold2 there are 48 Evoformer blocks. Each Evoformer block itself contains multiple sublayers, so the effective depth is extremely large. These Evoformer blocks are followed by the structure module. After many iterations of reasoning about residue relationships, AlphaFold converts this information into actual 3D coordinates. This module predicts positions, orientations, and atomic geometry, so actual atomic coordinates, that must obey physical consistency. 
+- quels résidus interagissent,
+- la géométrie approximative,
+- l’organisation globale du repliement.
 
-The structure module uses geometric transformations and rigid-body reasoning. The key idea is that the network must understand 3D geometry in a rotation-consistent way. If you rotate the protein, the prediction should rotate correctly too. That property is called rotational equivariance or invariance.
+L’Evoformer met à jour de manière répétée la représentation du MSA et la représentation par paires, en utilisant des mécanismes d’attention. L’attention aide le modèle à apprendre les interactions à longue distance et les dépendances globales. C’est essentiel car les protéines contiennent de nombreuses interactions entre résidus éloignés dans la séquence. Sans attention, capturer ces relations globales serait beaucoup plus difficile.
 
-One elegant trick in AlphaFold2 is called **recycling**. AlphaFold runs the prediction multiple times. The output structure is fed back into the network, to keep refine it. This iterative refinement greatly improves accuracy.
+Dans AlphaFold2, il y a **48 blocs Evoformer**. Chaque bloc contient plusieurs sous‑couches, ce qui rend la profondeur effective du réseau extrêmement grande. Ces blocs Evoformer sont suivis du module de structure. Après de nombreuses itérations de raisonnement sur les relations entre résidus, AlphaFold convertit cette information en coordonnées 3D réelles. Ce module prédit les positions, les orientations et la géométrie atomique, donc les coordonnées atomiques finales, qui doivent respecter la cohérence physique.
 
-A simplified view of the full pipeline is:
+Le module de structure utilise des transformations géométriques et un raisonnement en corps rigide. L’idée clé est que le réseau doit comprendre la géométrie 3D de manière cohérente vis‑à‑vis des rotations. Si l’on fait tourner la protéine, la prédiction doit tourner correctement aussi. Cette propriété s’appelle l’équivariance ou invariance rotationnelle.
 
-Protein sequence
+Une astuce élégante d’AlphaFold2 est le **recycling**. AlphaFold exécute la prédiction plusieurs fois. La structure produite est réinjectée dans le réseau pour être raffinée. Ce raffinement itératif améliore fortement la précision.
+
+Une vue simplifiée du pipeline complet est :
+
+Séquence protéique
         +
-Evolutionary sequences (MSA)
+Séquences évolutives (MSA) 
         ↓
-Initial embeddings
+Embeddings (représentations) initiales
         ↓
-48 Evoformer blocks
-(sequence ↔ pair reasoning)
+48 blocs Evoformer 
+(raisonnement séquence ↔ paires)
         ↓
-Structure module
+Module de structure 
         ↓
-3D coordinates
+Coordonnées 3D 
         ↓
-Recycling/refinement
+Recyclage / raffinement 
         ↓
-Final structure
+Structure finale
 
-AlphaFold was trained on experimentally solved structures from the PDB, using evolutionary databases for MSA, and millions of sequences.
+AlphaFold a été entraîné sur des structures résolues expérimentalement issues de la PDB, en utilisant des bases de données évolutives pour les MSA, et des millions de séquences.
 
-The exact parameter count for the model is not stated in the main paper, but estimates from analyses and open implementations place AlphaFold2 around **90–100 million parameters** for the main model.
+Le nombre exact de paramètres du modèle n’est pas indiqué dans l’article principal, mais des estimations issues d’analyses et d’implémentations ouvertes situent AlphaFold2 autour de **90 à 100 millions de paramètres** pour le modèle principal.
 
-The network learns geometric constraints, residue interactions, and statistical folding patterns without memorizing structures directly, but learning structural regularities.
+Le réseau apprend des contraintes géométriques, des interactions entre résidus et des motifs statistiques de repliement sans mémoriser directement les structures, mais en apprenant leurs régularités.
 
-Before AlphaFold many systems predicted contacts between amino-acids first, then separately built structures, then separately refined them. AlphaFold unified all of this into one end-to-end architecture. That let the network jointly learn evolution, geometry, folding constraints and structure generation. 
+Avant AlphaFold, de nombreux systèmes prédisaient d’abord les contacts entre acides aminés, puis construisaient séparément la structure, puis la raffinaient séparément. AlphaFold a unifié tout cela dans une architecture de bout en bout. Cela a permis au réseau d’apprendre conjointement l’évolution, la géométrie, les contraintes de repliement et la génération de structure.
 
-AlphaFold was revolutionary. The breakthrough was not one single trick, but the combination of deep learning, evolutionary information, attention mechanisms, geometric reasoning, iterative refinement, and end-to-end training. Together, these produced a dramatic jump in accuracy at the CASP14 competition. The main paper about the launch of AlphaFold reports near-experimental accuracy for many targets.
+AlphaFold a été révolutionnaire. La percée ne venait pas d’un seul élément, mais de la combinaison du deep learning, de l’information évolutive, des mécanismes d’attention, du raisonnement géométrique, du raffinement itératif et de l’entraînement de bout en bout. Ensemble, ces éléments ont produit un saut spectaculaire de précision lors de la compétition CASP14. L’article principal sur AlphaFold rapporte une précision proche de l’expérimental pour de nombreuses cibles.
 
-In summary:
-1. Proteins with similar evolutionary histories contain structural clues.
-2. AlphaFold learns residue-residue geometric relationships.
-3. The Evoformer repeatedly refines sequence and pair representations.
-4. Attention mechanisms capture long-range interactions.
-5. The model directly predicts 3D coordinates end-to-end.
-6. Recycling iteratively improves the structure.
+En résumé :
+
+1. Les protéines ayant une histoire évolutive similaire contiennent des indices structurels.
+2. AlphaFold apprend les relations géométriques entre résidus.
+3. L’Evoformer affine de manière répétée les représentations de séquence et de paires.
+4. Les mécanismes d’attention capturent les interactions à longue distance.
+5. Le modèle prédit directement les coordonnées 3D de bout en bout.
+6. Le recycling améliore la structure de manière itérative.
 
 Sources:
 https://pmc.ncbi.nlm.nih.gov/articles/PMC8371605/
 https://pmc.ncbi.nlm.nih.gov/articles/PMC8592092/
 
-## What AlphaFold does NOT fully solve
+---
+## Ce que AlphaFold ne résout pas entièrement
 
-AlphaFold solved a major _part_ of protein structure prediction. It accelerated biological research. It helped researchers study proteins that are hard to analyze experimentally. It opened new possibilities in medicine, drug discovery, and biotechnology. But it did **not** fully solve the broader biological problem of understanding proteins.
+AlphaFold a résolu une **grande partie** du problème de prédiction de structure protéique. Il a accéléré la recherche biologique. Il a aidé les chercheurs à étudier des protéines difficiles à analyser expérimentalement. Il a ouvert de nouvelles possibilités en médecine, en découverte de médicaments et en biotechnologie. Mais il n’a **pas** résolu l’ensemble du problème biologique plus large consistant à comprendre les protéines.
 
-Given an amino acid sequence and evolutionary information, AlphaFold can predict a likely 3D structure for a single protein, often with accuracy close to experiments. But the problem is much more complex. Proteins depend on cellular environments, and often function through dynamics rather than through one rigid structure. Therefore, there are some major remaining challenges that we try to discuss as follows.
+Étant donné une séquence d’acides aminés et des informations évolutives, AlphaFold peut prédire une structure 3D probable pour une protéine unique, souvent avec une précision proche des méthodes expérimentales. Mais le problème réel est bien plus complexe. Les protéines dépendent de leur environnement cellulaire et fonctionnent souvent grâce à leur **dynamique**, plutôt qu’à travers une structure rigide unique. Il existe donc plusieurs défis majeurs que nous présentons ci‑dessous.
 
-### 1. Predicting structures from a single protein sequence
+### 1. Prédire des structures à partir d’une seule séquence protéique
 
-One of AlphaFold’s biggest strengths is also one of its dependencies:  it relies heavily on **evolutionary information**. Indeed, AlphaFold does not look at a protein sequence completely “in isolation” : with multiple sequence alignment as input, it compares the sequence to many related protein sequences from evolution. 
+L’un des plus grands atouts d’AlphaFold est aussi l’une de ses dépendances : il repose fortement sur l’**information évolutive**. En effet, AlphaFold n’analyse pas une séquence protéique complètement « isolée » : grâce à l’alignement multiple de séquences (MSA), il compare la séquence à de nombreuses protéines apparentées issues de l’évolution.
 
-The idea is that if two amino acids tend to mutate together across evolution, then they are probably physically close in the folded protein structure. This evolutionary signal gives AlphaFold enormous predictive power.
+L’idée est que si deux acides aminés ont tendance à muter ensemble au cours de l’évolution, ils sont probablement proches dans la structure repliée. Ce signal évolutif donne à AlphaFold une puissance prédictive énorme.
 
-The limitation is that some proteins do not have many known evolutionary relatives.
+La limite est que certaines protéines n’ont **pas** beaucoup de parents évolutifs connus.
 
-For example, newly discovered proteins, synthetic proteins, highly unusual proteins, viral proteins,  or proteins from poorly studied organisms don't have much evolution information available.
+Par exemple :
 
-In these cases, the model becomes less reliable because it has fewer evolutionary patterns,
-fewer examples of similar structures, and less statistical guidance.
+- protéines nouvellement découvertes,
+- protéines synthétiques,
+- protéines très atypiques,
+- protéines virales,
+- protéines provenant d’organismes peu étudiés.
 
-This is one reason why researchers still want methods capable of predicting structures from a **single sequence alone**.
+Dans ces cas, le modèle devient moins fiable : moins de motifs évolutifs, moins d’exemples de structures similaires, moins de contraintes statistiques.
 
-### 2. Interpolation vs understanding
+C’est l’une des raisons pour lesquelles les chercheurs veulent encore des méthodes capables de prédire des structures à partir d’une **seule séquence**.
 
-Some scientists argue AlphaFold is extremely good at recognizing patterns from known proteins, but less capable of truly understanding folding physics. AlphaFold is excellent at predicting structures similar to what it has effectively “seen before,” but it may struggle with genuinely novel situations.
+### 2. Interpolation vs compréhension
 
-This is why predictions become riskier for proteins very different from the training data.
+Certains scientifiques estiment qu’AlphaFold reconnaît extrêmement bien les motifs présents dans les protéines connues, mais qu’il comprend moins bien la physique du repliement. AlphaFold excelle pour prédire des structures similaires à ce qu’il a « déjà vu », mais peut avoir du mal avec des situations réellement nouvelles.
 
-### 3. Proteins are dynamic, not static
+C’est pourquoi les prédictions deviennent plus risquées pour des protéines très différentes des données d’entraînement.
 
-This is probably the _most important_ limitation emphasized in the newer papers. AlphaFold usually predicts **one structure** for one protein.
+### 3. Les protéines sont dynamiques, pas statiques
 
-But real proteins are not frozen objects. They constantly move, interact, change shape, and transition between many conformations.
+C’est probablement la limitation **la plus importante** soulignée dans les publications récentes. AlphaFold prédit généralement **une seule structure** pour une protéine.
 
-This collection of possible shapes is called a **conformational ensemble**.
+Mais les protéines réelles ne sont pas des objets figés. Elles bougent, interagissent, changent de forme et passent par de nombreuses conformations.
 
-Many proteins function _because_ they change shape. For example, enzymes open and close during catalysis, signalling proteins activate only in certain conformations, and receptors change conformation when binding molecules. Proteins more often transitions between structures, rather than keeping the same static one.
+Cet ensemble de formes possibles s’appelle un **ensemble conformationnel**.
 
-AlphaFold generally predicts the most probable or stable structure. But important biological events may happen in rare conformations, transient intermediate states, or short-lived structures.
-Those may be exactly the states important to analyse for disease, drug binding, or signalling.
+Beaucoup de protéines fonctionnent **parce qu’elles changent de forme**. Par exemple :
 
-A major example involves **drug discovery**: some drug-binding pockets appear only temporarily during protein motion. These are sometimes called **cryptic pockets**. If AlphaFold predicts only the average or most stable structure the pocket may never appear, and researchers may miss important drug targets.
+- les enzymes s’ouvrent et se ferment pendant la catalyse,
+- les protéines de signalisation ne s’activent que dans certaines conformations,
+- les récepteurs changent de forme lorsqu’ils lient une molécule.
 
-Another limitation is that AlphaFold often predicts almost the same structure for a normal protein, and a mutated disease-causing version of it. Disease may come from altered flexibility, or altered probabilities of certain conformations, and not necessarily from a large visible structural change. The issue is that static prediction misses much of this.
+Les protéines passent plus souvent d’une structure à une autre qu’elles ne restent dans une forme statique.
 
-To make it more complex, some proteins do not have one stable structure at all. These are called **intrinsically disordered proteins (IDPs)**, or proteins with intrinsically disordered regions (IDRs).
-Instead of folding into one stable shape, they exist as constantly changing ensembles of conformations.
+AlphaFold prédit généralement la structure la plus probable ou la plus stable. Mais des événements biologiques importants peuvent se produire dans des conformations rares, des états intermédiaires transitoires ou des structures de courte durée. Ce sont parfois **exactement** les états cruciaux pour comprendre une maladie, un site de liaison d’un médicament ou un mécanisme de signalisation.
 
-AlphaFold was trained largely on the Protein Data Bank (PDB): a database dominated by proteins with stable experimentally resolved structures.
+Un exemple majeur concerne la **découverte de médicaments** : certains sites de liaison n’apparaissent que temporairement lors du mouvement de la protéine. On les appelle parfois des **poches cryptiques**. Si AlphaFold ne prédit que la structure moyenne ou la plus stable, ces poches peuvent ne jamais apparaître, et des cibles thérapeutiques importantes peuvent être manquées.
 
-As a result, when AlphaFold tries predicting the structure of IDPs, it may produce low-confidence predictions, fragmented structures, or artificially ordered regions. This is not a niche problem. Disordered proteins are heavily involved in cell signalling, regulation, gene expression, neurodegenerative diseases, cancer, etc.
+Autre limite : AlphaFold prédit souvent presque la même structure pour une protéine normale et pour une version mutée responsable d’une maladie. Or la maladie peut venir d’une flexibilité modifiée, ou d’un changement dans les probabilités de certaines conformations, et non d’un changement structurel visible. Une prédiction statique passe à côté de ces phénomènes.
 
-So some of the biologically most important proteins are precisely the ones hardest to model with static prediction methods.
+Pour compliquer encore les choses, certaines protéines n’ont **pas** de structure stable du tout. Ce sont les **protéines intrinsèquement désordonnées (IDPs)** ou les protéines contenant des **régions désordonnées (IDRs)**. Elles n’adoptent pas une forme unique, mais un ensemble fluctuant de conformations.
 
-### 4. Predicting protein complexes and interactions
+AlphaFold a été entraîné principalement sur la PDB, une base dominée par des protéines stables et bien structurées.
 
-Many proteins do not work alone. They interact with other proteins, DNA, RNA, membranes, etc.
-Understanding these interactions is often more important than knowing the isolated protein structure. 
+Résultat : pour les IDPs, AlphaFold peut produire des prédictions de faible confiance, des structures fragmentées ou artificiellement ordonnées. Ce n’est pas un cas marginal : les protéines désordonnées jouent un rôle majeur dans la signalisation cellulaire, la régulation, l’expression génique, les maladies neurodégénératives, le cancer, etc.
 
-Many proteins behave differently depending on pH, salt concentration, membrane environment, etc. AlphaFold predictions omit this context, but it may fundamentally alter the protein structure or function.
+Ainsi, certaines des protéines biologiquement les plus importantes sont précisément celles qui sont les plus difficiles à modéliser avec des méthodes statiques.
 
-Moreover, predicting how two proteins dock, how their flexible interfaces behave, or how transient interactions (extremely weak and temporary) form between them is vastly harder. AlphaFold-Multimer improved this area, but performance is still less reliable than for single proteins.
+### 4. Prédire les complexes protéiques et les interactions
 
-### 5. AI predictions still require experiments
+Beaucoup de protéines ne fonctionnent pas seules. Elles interagissent avec d’autres protéines, l’ADN, l’ARN, les membranes, etc. Comprendre ces interactions est souvent plus important que connaître la structure isolée.
 
-A common misunderstanding is that “AlphaFold replaced experimental biology.” But this idea is wrong.
+De plus, de nombreuses protéines changent de comportement selon le pH, la concentration en sels, l’environnement membranaire, etc. AlphaFold ignore ce contexte, alors qu’il peut modifier profondément la structure ou la fonction.
 
-Experimental methods (X-ray crystallography, cryo-electron microscopy, NMR spectroscopy, etc.) remain essential, because experiments provide validation, dynamics, and biological context.
+Prédire comment deux protéines s’assemblent, comment leurs interfaces flexibles se comportent, ou comment des interactions transitoires (faibles et très brèves) se forment est extrêmement difficile. AlphaFold‑Multimer a amélioré ce domaine, mais les performances restent moins fiables que pour les protéines individuelles.
 
-An AlphaFold prediction is a highly informed model, but not a direct physical observation.
-Researchers therefore still validate predictions experimentally, especially in drug design, disease research, and biotechnology.
+### 5. L’IA ne remplace pas les expériences
 
-### 6. Structure does not automatically explain function
+Une idée répandue mais incorrecte est que « AlphaFold a remplacé la biologie expérimentale ». C’est faux.
 
-Another crucial point is that knowing a structure does **not** automatically explain what a protein does.
+Les méthodes expérimentales (cristallographie, cryo‑EM, RMN, etc.) restent essentielles, car elles fournissent validation, dynamique et contexte biologique.
 
-Two proteins may have similar structures, but different biological roles or huge functional differences.
+Une prédiction AlphaFold est un modèle très informé, mais **pas** une observation physique directe. Les chercheurs valident donc encore les prédictions expérimentalement, en particulier en découverte de médicaments, en recherche sur les maladies et en biotechnologie.
 
-Protein function often depends on dynamics and environment. So the bigger challenge is becoming to understand how proteins behave inside living systems, not simply the shape they have.
+### 6. La structure n’explique pas automatiquement la fonction
 
-### The next major challenge
+Un autre point crucial : connaître une structure ne permet **pas** automatiquement de comprendre ce que fait une protéine.
 
-The new challenge is predicting full ensembles of protein conformations. This is much harder than predicting one structure. One major reason is that there is no equivalent of the Protein Data Bank for protein dynamics.
+Deux protéines peuvent avoir des structures similaires mais des rôles biologiques très différents.
 
-Researchers lack massive standardized datasets of protein motions, consistent ensemble representations, and high-resolution dynamic measurements.
+La fonction dépend souvent de la dynamique et de l’environnement. Le défi majeur devient donc de comprendre comment les protéines se comportent dans les systèmes vivants, pas seulement la forme qu’elles adoptent.
 
-This makes training AI systems for dynamics much more difficult.
+### Le prochain grand défi
+
+Le nouveau défi est de prédire des **ensembles complets** de conformations protéiques. C’est beaucoup plus difficile que de prédire une seule structure.
+
+L’une des raisons majeures est qu’il n’existe **pas** d’équivalent de la Protein Data Bank pour la dynamique des protéines.
+
+Les chercheurs manquent de grands jeux de données standardisés sur les mouvements protéiques, de représentations cohérentes d’ensembles conformationnels et de mesures dynamiques à haute résolution.
+
+Cela rend l’entraînement de systèmes d’IA pour la dynamique beaucoup plus difficile.
 
 Sources:
 https://onlinelibrary.wiley.com/doi/full/10.1002/qub2.70035
 https://pmc.ncbi.nlm.nih.gov/articles/PMC11892350/
 https://pmc.ncbi.nlm.nih.gov/articles/PMC10011655/
 
-## AI Revolution
+## AI Revolution (au delà de AlphaFold)
 https://pmc.ncbi.nlm.nih.gov/articles/PMC11413381/
 Take inspiration from: 
 Artificial intelligence (AI) in bioinformatics ==refers to the use of machine learning, deep learning, and generative AI to analyze and interpret massive biological datasets==. It transforms computational biology from rule-based analysis into predictive modeling, dramatically accelerating genomic research, protein structure prediction, and drug discovery. [](https://pmc.ncbi.nlm.nih.gov/articles/PMC11413381/)
@@ -400,3 +418,20 @@ If you are located in or near Lausanne, you have access to a world-class hub of 
 - **EPFL:** The École Polytechnique Fédérale de Lausanne hosts various laboratories dedicated to machine learning in computational biology, bridging computer science and the life sciences. [](https://www.sib.swiss/fr/ia-fiable)
 
 While AI will not replace human bioinformaticians, it will fundamentally transform their roles, requiring professionals to learn and adapt to AI-driven pipelines.
+
+
+## Annexe : à quel point la bibliothèque de structures de la PDB est‑elle complète ?
+
+La Protein Data Bank (PDB) est immense et extrêmement précieuse, mais elle est encore très loin d’être une « bibliothèque complète » de toutes les structures protéiques.
+
+En 2026, la PDB contient environ **250 000 structures déterminées expérimentalement** de protéines, d’acides nucléiques et de complexes moléculaires. Or, les technologies modernes de séquençage ont identifié **des centaines de millions à des milliards de séquences protéiques**. Ainsi, les protéines dont la structure est caractérisée représentent seulement une minuscule fraction de l’espace des séquences protéiques connues.
+
+Il faut aussi garder à l’esprit que de nombreuses entrées de la PDB ne correspondent pas à des protéines uniques. Beaucoup sont des versions légèrement modifiées, des mutants, des fragments protéiques, ou des études répétées de la même protéine. Le nombre de repliements uniques ou de familles protéiques uniques est donc bien plus faible que le nombre brut de structures.
+
+Certaines protéines sont beaucoup plus faciles à résoudre expérimentalement que d’autres. La PDB est donc biaisée vers les protéines qui cristallisent bien, qui sont stables et relativement rigides. À l’inverse, les protéines difficiles (flexibles, membranaires, instables, très grandes) sont sous‑représentées.
+
+Beaucoup de protéines ne sont résolues que **partiellement** : même lorsqu’une protéine existe dans la PDB, la structure peut ne couvrir qu’une partie de la séquence. Ainsi, « avoir une structure dans la PDB » ne signifie pas nécessairement que l’architecture complète de la protéine est connue.
+
+La PDB contient des **structures mesurées expérimentalement**. En parallèle, les bases de données AlphaFold contiennent aujourd’hui **plus de 200 millions de structures prédites**, mais ce sont des prédictions computationnelles, pas des observations directes.
+
+Nous avons donc aujourd’hui une couverture expérimentale relativement limitée, mais une couverture prédictive immense. Le défi se déplace désormais vers la validation des prédictions, la compréhension de la dynamique, et la connexion entre structure et fonction biologique.
