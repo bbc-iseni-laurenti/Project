@@ -349,7 +349,7 @@ Beaucoup de protéines fonctionnent **parce qu’elles changent de forme**. Par 
 
 - les enzymes s’ouvrent et se ferment pendant la catalyse,
 - les protéines de signalisation ne s’activent que dans certaines conformations,
-- les récepteurs changent de forme lorsqu’ils lient une molécule.
+- les récepteurs changent de conformation lorsqu’ils se lient à une molécule.
 
 Les protéines passent plus souvent d’une structure à une autre qu’elles ne restent dans une forme statique.
 
@@ -418,20 +418,20 @@ L'idée centrale de cette section est qu'AlphaFold n'est pas un point d'arrivée
 
 ### AlphaFold3 et la prédiction des complexes moléculaires
 
-La première limite que nous avions soulignée était qu'AlphaFold2 prédisait avant tout la structure d'une protéine **isolée**, alors que la plupart des protéines n'agissent jamais seules. **AlphaFold3**, publié en 2024, constitue la réponse directe de DeepMind à ce problème.
+Une des limites principales que nous avions soulignée était qu'AlphaFold2 prédisait avant tout la structure d'une protéine **isolée**, alors que la plupart des protéines n'agissent jamais seules. **AlphaFold3**, publié en 2024, constitue la réponse directe de DeepMind à ce problème.
 
 La différence majeure avec AlphaFold2 est conceptuelle. AlphaFold2 prédisait essentiellement les structures de protéines ; AlphaFold3, lui, vise à prédire la structure de **complexes biomoléculaires complets**, c'est‑à‑dire non seulement des protéines, mais aussi leurs interactions avec l'ADN, l'ARN, les petites molécules (*ligands*), les ions et certaines modifications chimiques. Autrement dit, là où le cours s'arrêtait à la forme d'une chaîne polypeptidique unique, AlphaFold3 tente de modéliser l'assemblage moléculaire dans son ensemble, ce qui se rapproche beaucoup plus de la réalité biologique.
 
 Cette extension s'accompagne d'un changement d'architecture. Le module de structure d'AlphaFold2, qui reposait sur un raisonnement géométrique en corps rigide, est remplacé par un **module de diffusion** (*Diffusion Module*). Le principe des modèles de diffusion, sur lequel nous reviendrons plus loin à propos du design de protéines, consiste à partir d'un nuage d'atomes essentiellement aléatoire, puis à le « débruiter » progressivement jusqu'à obtenir une structure cohérente. Ce changement permet de générer directement les coordonnées atomiques de l'ensemble du complexe, sans imposer la même rigidité géométrique qu'auparavant. Le bloc Evoformer, cœur d'AlphaFold2, est également remanié et allégé, le réseau s'appuyant désormais un peu moins sur l'alignement multiple de séquences (MSA) et davantage sur le raisonnement direct au niveau des paires de résidus.
 
-AlphaFold3 a néanmoins suscité une controverse importante, qui mérite d'être mentionnée car elle illustre une tension propre à ce domaine. Contrairement à AlphaFold2, dont le code et les poids du modèle avaient été rendus publics, ce qui avait largement contribué à son adoption massive et à l'émergence d'outils dérivés , AlphaFold3 n'a d'abord été accessible qu'au travers d'un serveur web, sans publication du code ni des paramètres entraînés. Une partie de la communauté scientifique a vivement critiqué ce choix, jugé contraire aux principes de reproductibilité et de partage qui avaient justement fait la force d'AlphaFold2. Le code a finalement été libéré quelques mois plus tard, pour un usage académique, mais cet épisode rappelle que la « révolution de l'IA » en biologie soulève aussi des questions d'ouverture, de transparence et de gouvernance, et non uniquement des questions techniques.
+AlphaFold3 a néanmoins suscité une controverse importante, qui mérite d'être mentionnée car elle illustre une tension propre à ce domaine. Contrairement à AlphaFold2, dont le code et les poids du modèle avaient été rendus publics, ce qui avait largement contribué à son adoption massive et à l'émergence d'outils dérivés, AlphaFold3 n'a d'abord été accessible qu'au travers d'un serveur web, sans publication du code ni des paramètres entraînés. Une partie de la communauté scientifique a vivement critiqué ce choix, jugé contraire aux principes de reproductibilité et de partage qui avaient justement fait la force d'AlphaFold2. Le code a finalement été libéré quelques mois plus tard, pour un usage académique, mais cet épisode rappelle que la « révolution de l'IA » en biologie soulève aussi des questions d'ouverture, de transparence et de gouvernance, et non uniquement des questions techniques.
 
 Sources :  
 https://www.nature.com/articles/s41586-024-07487-w
 
 ### Se passer de l'évolution : les modèles à séquence unique
 
-La deuxième limite que nous avions identifiée tenait à la dépendance d'AlphaFold à l'information évolutive : sans alignement multiple de séquences riche, c'est‑à‑dire sans un grand nombre de protéines apparentées, ses prédictions deviennent moins fiables. Cette dépendance pose problème pour les protéines orphelines, synthétiques, virales ou issues d'organismes peu étudiés, mais elle a aussi un coût pratique : construire un MSA de qualité est une opération lente, qui exige d'interroger d'immenses bases de données.
+Une autre limite importante que nous avions identifiée tenait à la dépendance d'AlphaFold à l'information évolutive : sans alignement multiple de séquences riche, c'est‑à‑dire sans un grand nombre de protéines apparentées, ses prédictions deviennent moins fiables. Cette dépendance pose problème pour les protéines orphelines, synthétiques, virales ou issues d'organismes peu étudiés, mais elle a aussi un coût pratique : construire un MSA de qualité est une opération lente, qui exige d'interroger d'immenses bases de données.
 
 Une famille de méthodes a émergé précisément pour contourner cette difficulté : les **modèles de langage de protéines** (*protein language models*, pLM). L'idée repose sur une analogie séduisante avec les grands modèles de langage qui ont récemment transformé le traitement du texte. De même qu'un modèle de langage apprend la structure d'une langue en étant entraîné à prédire des mots manquants dans d'immenses corpus de texte, un modèle de langage de protéines apprend la « grammaire » des protéines en étant entraîné sur des centaines de millions de séquences d'acides aminés, sans jamais voir explicitement de structure 3D. En apprenant à prédire les acides aminés masqués dans une séquence, le modèle finit par capturer, dans ses représentations internes, une partie des contraintes physiques et évolutives qui gouvernent le repliement.
 
