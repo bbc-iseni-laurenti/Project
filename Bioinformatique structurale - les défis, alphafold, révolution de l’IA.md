@@ -1,6 +1,7 @@
 # Bioinformatique structurale - les défis, alphafold, révolution de l’IA
 
 *Au début du cours, on va juste introduire le concept de bio-informatique structurale.*
+
 ## Qu'est-ce que la bio-informatique structurale ?
 
 La bio-informatique structurale est une branche de la bio-informatique qui associe la biologie, la chimie et l'informatique, et qui se concentre sur l'analyse et la prédiction des structures tridimensionnelles des macromolécules biologiques, telles que les protéines, l'ARN et l'ADN.
@@ -15,6 +16,7 @@ Source :
 ---
 
 *Après on se lance sur une petite révision de la structure des protéines, pour pouvoir comprendre plus tard les enjeux dont on va parler.*
+
 ## La structure des protéines
 
 Les protéines sont les produits finaux du processus de décodage qui trouve son origine dans l'information contenue dans l'ADN cellulaire. Véritables moteurs de la cellule, les protéines constituent les éléments structurels et moteurs de celle-ci, et jouent le rôle de catalyseurs dans pratiquement toutes les réactions biochimiques qui se produisent chez les êtres vivants.
@@ -54,6 +56,7 @@ https://www.nature.com/scitable/topicpage/protein-structure-14122136/
 
 
 *Ici on introduit simplement la base de donnée principale pour le stockage de structures des protéines, qui sera aussi utile plus tard.*
+
 ## PDB
 
 La **Protein Data Bank (PDB)** est l’archive numérique mondiale, librement accessible, qui stocke les données tridimensionnelles (3D) des grandes molécules biologiques, telles que les protéines, l’ADN et l’ARN. Elle a été fondée dans les années 1970 et constitue depuis une ressource fondamentale pour la biologie, la médecine et la découverte de médicaments, en permettant aux chercheurs de visualiser précisément la forme de ces molécules essentielles et de comprendre leur fonctionnement.
@@ -69,7 +72,9 @@ https://pdb101.rcsb.org/learn/paper-models
 ---
 
 *On a estimé important parler des méthodes classiques expérimentales utilisées pour la prédiction de la structure des protéines, sachant aussi qu'elles sont toujours utilisées (AlphaFold en dépend aussi).*
+
 ## Quelques méthodes utilisées pour étudier les structures protéiques
+
 #### Cristallographie aux rayons X
 
 La **cristallographie aux rayons X** est une technique classique utilisée pour déterminer la structure atomique 3D des protéines et d’autres biomolécules. Avant l’avènement de la cryo‑EM — dont nous parlerons ensuite — cette méthode a produit une immense partie des structures présentes dans la Protein Data Bank.
@@ -80,7 +85,7 @@ L’idée centrale consiste à faire passer des rayons X à travers un cristal c
 
 La première étape consiste à purifier la protéine, afin d’obtenir une grande quantité de la même molécule, extrêmement pure, stable et concentrée, car toutes les molécules du cristal doivent s’aligner de manière cohérente.
 
-Ensuite, il faut faire croître un cristal, car une seule protéine diffuse trop faiblement les rayons X. La cristallisation est l’une des étapes les plus difficiles, souvent le véritable goulot d’étranglement de la méthode. Le principe consiste à prendre une solution très concentrée de la protéine et à l’amener à sortir de solution : dans les bonnes conditions, des cristaux se forment. Durant ce processus, les molécules de protéine sont amenées à s’organiser en une structure ordonnée où elles sont toutes alignées de manière similaire. Un cristal contient des billions de copies identiques, arrangées périodiquement. Cette répétition amplifie énormément le signal de diffraction.
+Ensuite, il faut faire croître un cristal, car une seule protéine diffuse trop faiblement les rayons X. La cristallisation est l’une des étapes les plus difficiles, souvent le véritable goulot d’étranglement de la méthode. Le principe consiste à prendre une solution très concentrée de la protéine et à l’amener à sortir de solution : dans les bonnes conditions, des cristaux se forment. Durant ce processus, les molécules de protéine sont amenées à s’organiser en une structure ordonnée où elles sont toutes alignées de manière similaire. Un cristal contient des milliards de copies identiques, arrangées périodiquement. Cette répétition amplifie énormément le signal de diffraction.
 
 Une fois le cristal obtenu, on le bombarde de rayons X. Lorsque les rayons X frappent les électrons des atomes, les ondes se diffusent et interfèrent entre elles, produisant un motif de diffraction. L’image de diffraction est une sorte de codage mathématique brouillé de la molécule.
 
@@ -97,6 +102,7 @@ La cristallographie protéique est difficile :
 
 Source:
 https://pmc.ncbi.nlm.nih.gov/articles/PMC1186895/
+
 #### Spectroscopie par résonance magnétique nucléaire (RMN)
 
 La spectroscopie par **résonance magnétique nucléaire (RMN)** est une méthode apparue dès les années 1950, mais qui n’a été appliquée pour déterminer une structure protéique 3D qu’en **1984**.
@@ -117,6 +123,7 @@ La RMN est particulièrement puissante pour les protéines petites à moyennes.
 
 Source:
 https://www.sciencedirect.com/topics/materials-science/nuclear-magnetic-resonance-spectroscopy
+
 #### Cryo‑microscopie électronique (cryo‑EM)
 
 La **cryo‑microscopie électronique (cryo‑EM)** est la technique qui a révolutionné la biologie structurale au cours de la dernière décennie. Bien que les bases mathématiques et informatiques permettant de reconstruire des modèles 3D à partir d’images de microscopie électronique aient été développées entre 1968 et 1990, c’est seulement entre 2012 et 2015 que la « révolution de la résolution » a eu lieu, amenant la technologie à une résolution quasi atomique.
@@ -153,6 +160,7 @@ https://pmc.ncbi.nlm.nih.gov/articles/PMC3537914/
 ---
 
 *De suite on introduit le problème centrale que AlphaFold essaye de résoudre, pour pouvoir prédire la structure d'une protéine quelquonque seulement en connaissant sa séquence d'acides aminés.*
+
 ## Le problème du repliement des protéines
 
 Abréviation de « problème de prédiction de la structure des protéines ». Le défi est le suivant : peut‑on prédire la structure 3D finale d’une protéine à partir de sa seule séquence d’acides aminés ?
@@ -192,7 +200,9 @@ Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC2680823/
 
 ---
 
+
 *On parle de CASP, parce que c'est en cours d'une de ces compétitions que AlphaFold est devenu célèbre.*
+
 ## CASP
 
 **CASP (Critical Assessment of Structure Prediction)** est une expérience communautaire mondiale, organisée tous les deux ans, qui évalue les méthodes computationnelles de prédiction de la structure tridimensionnelle (3D) des protéines à partir de leur séquence d’acides aminés. C’est la compétition de référence où les chercheurs prédisent des structures protéiques avant que les structures expérimentales correspondantes ne soient rendues publiques. CASP est donc aussi le terrain d’essai pour valider les outils d’intelligence artificielle (IA) et les méthodes computationnelles en biologie structurale.
@@ -207,6 +217,7 @@ https://pmc.ncbi.nlm.nih.gov/articles/PMC8726744/
 ---
 
 *Ainsi on arrive finalement à la méthode qui a autant révolutionné la bioinformatique structurale.*
+
 ## AlphaFold 
 
 *Predicting the three-dimensional structure that a protein will adopt based solely on its amino acid sequence \[...\] has been an important open research problem for more than 50 years. Despite recent progress, existing methods fall far short of atomic accuracy, especially when no homologous structure is available. Here we provide the first computational method that can regularly predict protein structures with atomic accuracy even in cases in which no similar structure is known.*
@@ -293,6 +304,7 @@ https://pmc.ncbi.nlm.nih.gov/articles/PMC8592092/
 ---
 
 *Mais c'est important toujours de garder à l'esprit que tout n'est pas résolu: AlphaFold a ses limites. De plus, on ne peut pas completement se passer des méthodes expérimentales.*
+
 ## Ce que AlphaFold ne résout pas entièrement
 
 AlphaFold a résolu une **grande partie** du problème de prédiction de structure protéique. Il a accéléré la recherche biologique. Il a aidé les chercheurs à étudier des protéines difficiles à analyser expérimentalement. Il a ouvert de nouvelles possibilités en médecine, en découverte de médicaments et en biotechnologie. Mais il n’a **pas** résolu l’ensemble du problème biologique plus large consistant à comprendre les protéines.
@@ -394,34 +406,81 @@ https://onlinelibrary.wiley.com/doi/full/10.1002/qub2.70035
 https://pmc.ncbi.nlm.nih.gov/articles/PMC11892350/
 https://pmc.ncbi.nlm.nih.gov/articles/PMC10011655/
 
-## AI Revolution (au delà de AlphaFold)
-https://pmc.ncbi.nlm.nih.gov/articles/PMC11413381/
-Take inspiration from: 
-Artificial intelligence (AI) in bioinformatics ==refers to the use of machine learning, deep learning, and generative AI to analyze and interpret massive biological datasets==. It transforms computational biology from rule-based analysis into predictive modeling, dramatically accelerating genomic research, protein structure prediction, and drug discovery. [](https://pmc.ncbi.nlm.nih.gov/articles/PMC11413381/)
+---
 
-AI is deeply integrated into biological research, handling tasks that require processing massive, multidimensional datasets. Key applications include: 
+*Ce qui a changé depuis AlphaFold2 : des nouvelles perspectives.*
 
-Core Areas of Application
+## La révolution de l'IA : au‑delà d'AlphaFold
 
-- **Protein Folding:** AI foundation models—such as AlphaFold—can accurately predict a protein's 3D structure from its amino acid sequence in minutes, a process that used to take years of experimental work.
-- **Genomic Sequencing:** Tools like Google's DeepVariant utilize deep neural networks to process next-generation sequencing (NGS) data, identifying genetic variants and anomalies with unprecedented accuracy.
-- **Drug Discovery:** Generative models are used to design and synthesize completely new molecules, predict their binding affinity to target proteins, and optimize drug candidates for clinical trials.
-- **Multi-Omics Analysis:** AI algorithms can integrate complex data (genomics, transcriptomics, proteomics) to unravel disease pathways and map gene regulatory networks. [](https://pmc.ncbi.nlm.nih.gov/articles/PMC12596291/)
+Comme nous l'avons vu dans la section précédente, AlphaFold a résolu une grande partie du problème de prédiction de structure protéique, mais il a aussi mis en lumière tout ce qu'il ne résout pas : la dépendance à l'information évolutive, l'incapacité à rendre compte de la dynamique des protéines, la difficulté à prédire les complexes et leurs interactions. Or, ces limites ne sont pas restées sans réponse. Elles ont au contraire défini la feuille de route de la recherche des dernières années, et c'est précisément cette nouvelle vague de méthodes que nous présentons ici.
 
-Why AI is Transforming the Field
+L'idée centrale de cette section est qu'AlphaFold n'est pas un point d'arrivée, mais le point de départ d'une transformation plus profonde de la biologie computationnelle. Nous procéderons en deux temps. Dans un premier temps, nous resterons dans le fil conducteur du cours, c'est‑à‑dire la structure des protéines, pour montrer comment l'intelligence artificielle (IA) s'attaque désormais aux problèmes qu'AlphaFold laissait ouverts : prédire les complexes moléculaires, se passer de l'information évolutive, concevoir des protéines entièrement nouvelles, et capturer la dynamique. Dans un second temps, nous élargirons la perspective pour montrer que cette même révolution traverse aujourd'hui l'ensemble de la bio‑informatique, bien au‑delà de la seule biologie structurale.
 
-- **Pattern Recognition:** AI excels at finding non-linear, complex relationships in biological systems that traditional statistical models might miss.
-- **Efficiency:** It drastically reduces the time and resources required for high-throughput screening in drug development.
-- **Predictive Power:** AI models have evolved from simply organizing biological databases to making actionable, real-world predictions about disease progression and personalized medicine. [](https://ranchobiosciences.com/blog/artificial-intelligence-and-bioinformatics)
+### AlphaFold3 et la prédiction des complexes moléculaires
 
-Local Research and Resources
+La première limite que nous avions soulignée était qu'AlphaFold2 prédisait avant tout la structure d'une protéine **isolée**, alors que la plupart des protéines n'agissent jamais seules. **AlphaFold3**, publié en 2024, constitue la réponse directe de DeepMind à ce problème.
 
-If you are located in or near Lausanne, you have access to a world-class hub of bioinformatics and AI innovation:
+La différence majeure avec AlphaFold2 est conceptuelle. AlphaFold2 prédisait essentiellement les structures de protéines ; AlphaFold3, lui, vise à prédire la structure de **complexes biomoléculaires complets**, c'est‑à‑dire non seulement des protéines, mais aussi leurs interactions avec l'ADN, l'ARN, les petites molécules (*ligands*), les ions et certaines modifications chimiques. Autrement dit, là où le cours s'arrêtait à la forme d'une chaîne polypeptidique unique, AlphaFold3 tente de modéliser l'assemblage moléculaire dans son ensemble, ce qui se rapproche beaucoup plus de la réalité biologique.
 
-- **SIB Swiss Institute of Bioinformatics:** The SIB is actively researching how to apply generative AI to the life sciences safely and efficiently. You can explore their research and resources on [SIB Trustworthy AI](https://www.sib.swiss/trustworthy-ai).
-- **EPFL:** The École Polytechnique Fédérale de Lausanne hosts various laboratories dedicated to machine learning in computational biology, bridging computer science and the life sciences. [](https://www.sib.swiss/fr/ia-fiable)
+Cette extension s'accompagne d'un changement d'architecture. Le module de structure d'AlphaFold2, qui reposait sur un raisonnement géométrique en corps rigide, est remplacé par un **module de diffusion** (*Diffusion Module*). Le principe des modèles de diffusion, sur lequel nous reviendrons plus loin à propos du design de protéines, consiste à partir d'un nuage d'atomes essentiellement aléatoire, puis à le « débruiter » progressivement jusqu'à obtenir une structure cohérente. Ce changement permet de générer directement les coordonnées atomiques de l'ensemble du complexe, sans imposer la même rigidité géométrique qu'auparavant. Le bloc Evoformer, cœur d'AlphaFold2, est également remanié et allégé, le réseau s'appuyant désormais un peu moins sur l'alignement multiple de séquences (MSA) et davantage sur le raisonnement direct au niveau des paires de résidus.
 
-While AI will not replace human bioinformaticians, it will fundamentally transform their roles, requiring professionals to learn and adapt to AI-driven pipelines.
+AlphaFold3 a néanmoins suscité une controverse importante, qui mérite d'être mentionnée car elle illustre une tension propre à ce domaine. Contrairement à AlphaFold2, dont le code et les poids du modèle avaient été rendus publics — ce qui avait largement contribué à son adoption massive et à l'émergence d'outils dérivés —, AlphaFold3 n'a d'abord été accessible qu'au travers d'un serveur web, sans publication du code ni des paramètres entraînés. Une partie de la communauté scientifique a vivement critiqué ce choix, jugé contraire aux principes de reproductibilité et de partage qui avaient justement fait la force d'AlphaFold2. Le code a finalement été libéré quelques mois plus tard, pour un usage académique, mais cet épisode rappelle que la « révolution de l'IA » en biologie soulève aussi des questions d'ouverture, de transparence et de gouvernance, et non uniquement des questions techniques.
+
+Sources :  
+https://www.nature.com/articles/s41586-024-07487-w
+
+### Se passer de l'évolution : les modèles à séquence unique
+
+La deuxième limite que nous avions identifiée tenait à la dépendance d'AlphaFold à l'information évolutive : sans alignement multiple de séquences riche, c'est‑à‑dire sans un grand nombre de protéines apparentées, ses prédictions deviennent moins fiables. Cette dépendance pose problème pour les protéines orphelines, synthétiques, virales ou issues d'organismes peu étudiés, mais elle a aussi un coût pratique : construire un MSA de qualité est une opération lente, qui exige d'interroger d'immenses bases de données.
+
+Une famille de méthodes a émergé précisément pour contourner cette difficulté : les **modèles de langage de protéines** (*protein language models*, pLM). L'idée repose sur une analogie séduisante avec les grands modèles de langage qui ont récemment transformé le traitement du texte. De même qu'un modèle de langage apprend la structure d'une langue en étant entraîné à prédire des mots manquants dans d'immenses corpus de texte, un modèle de langage de protéines apprend la « grammaire » des protéines en étant entraîné sur des centaines de millions de séquences d'acides aminés, sans jamais voir explicitement de structure 3D. En apprenant à prédire les acides aminés masqués dans une séquence, le modèle finit par capturer, dans ses représentations internes, une partie des contraintes physiques et évolutives qui gouvernent le repliement.
+
+Le représentant le plus connu de cette approche est **ESMFold**, développé à partir de la série de modèles **ESM‑2** (*Evolutionary Scale Modeling*). Sa particularité essentielle est de prédire la structure 3D à partir d'une **séquence unique**, sans construire de MSA. Là où AlphaFold doit d'abord rassembler de nombreuses séquences homologues, ESMFold s'appuie uniquement sur les régularités que le modèle de langage a intériorisées au cours de son entraînement. Le gain principal est la **vitesse** : la prédiction devient beaucoup plus rapide, ce qui a permis de calculer des structures pour des centaines de millions de séquences, notamment des protéines microbiennes encore non caractérisées. La contrepartie est que la précision reste, en moyenne, en deçà de celle d'AlphaFold2 lorsque ce dernier dispose d'un MSA profond. Ainsi, le compromis est clair : on échange une part de précision contre une rapidité et une autonomie vis‑à‑vis de l'information évolutive, ce qui est particulièrement précieux pour les protéines justement dépourvues de parents évolutifs.
+
+Sources :  
+https://www.science.org/doi/10.1126/science.ade2574
+
+### Du prédire au concevoir : l'IA générative et le design de protéines
+
+Les approches présentées jusqu'ici, y compris AlphaFold, partagent un même objectif : étant donné une protéine existante, en prédire la structure. Or, l'une des évolutions les plus marquantes de ces dernières années est un véritable renversement de perspective. La question n'est plus seulement « quelle est la forme de cette protéine ? », mais « quelle séquence d'acides aminés faut‑il construire pour obtenir une protéine ayant la forme et la fonction que je souhaite ? ». On passe ainsi de la **prédiction** à la **conception** (*protein design*), c'est‑à‑dire à l'invention de protéines qui n'existent pas dans la nature.
+
+Ce champ est dominé par les travaux du laboratoire de **David Baker**, dont l'importance a été consacrée par le **prix Nobel de chimie 2024**, partagé avec Demis Hassabis et John Jumper de DeepMind pour AlphaFold. Ce partage est en lui‑même révélateur : il distingue d'un côté la prédiction de structure et de l'autre la conception de protéines, désormais reconnues comme les deux grandes avancées de la biologie structurale computationnelle.
+
+Deux outils résument bien cette approche. Le premier, **RFdiffusion**, est un **modèle de diffusion** appliqué aux protéines, dont le principe est analogue à celui des modèles génératifs d'images (de type *Stable Diffusion*) qui produisent des images à partir de bruit. Au lieu de générer une image, RFdiffusion génère un **squelette** protéique : il part d'un nuage d'atomes aléatoire, puis le débruite progressivement jusqu'à obtenir une ossature tridimensionnelle plausible, éventuellement contrainte par le concepteur (par exemple pour créer une protéine capable de se lier à une cible donnée, ou pour échafauder un site actif précis). Une fois ce squelette obtenu, il reste à déterminer **quelle séquence d'acides aminés** se repliera effectivement dans cette forme. C'est le rôle du second outil, **ProteinMPNN**, un réseau qui résout ce problème dit de « repliement inverse » (*inverse folding*) : à partir d'une structure cible, il propose les séquences les plus susceptibles d'adopter cette structure. La chaîne complète — RFdiffusion pour imaginer la forme, ProteinMPNN pour en déduire la séquence, puis AlphaFold ou ESMFold pour vérifier que la séquence proposée se replie bien comme prévu — illustre parfaitement comment ces différents modèles se combinent aujourd'hui en véritables pipelines de conception.
+
+L'enjeu est considérable. Concevoir des protéines sur mesure ouvre la voie à de nouveaux enzymes, à des protéines thérapeutiques inédites, à des vaccins, ou encore à des biomatériaux n'ayant aucun équivalent naturel. Nous passons donc d'une biologie qui décrit le vivant à une biologie qui le fabrique, ce qui constitue sans doute l'un des prolongements les plus spectaculaires de la révolution amorcée par AlphaFold.
+
+Sources :  
+https://www.nature.com/articles/s41586-023-06415-8  
+https://www.science.org/doi/10.1126/science.add2187  
+
+### Le défi de la dynamique : prédire des ensembles plutôt qu'une structure
+
+Il nous reste à revenir sur ce que nous avions désigné, à la fin de la section précédente, comme le **prochain grand défi** : le fait que les protéines ne sont pas des objets figés, mais des entités dynamiques qui explorent un **ensemble conformationnel**, et qu'AlphaFold ne prédit en général qu'une seule structure, la plus stable ou la plus probable.
+
+Plusieurs pistes sont explorées pour rendre compte de cette dynamique. Une approche, étonnamment simple, consiste à exploiter AlphaFold lui‑même de manière détournée : en **sous‑échantillonnant le MSA**, c'est‑à‑dire en ne lui fournissant qu'une fraction réduite et variable des séquences homologues, on peut amener le modèle à produire des structures alternatives plutôt qu'une réponse unique. En répétant l'opération, on obtient un éventail de conformations qui approxime, partiellement, la diversité réelle des états adoptés par la protéine. D'autres travaux développent des modèles génératifs dédiés, là encore souvent fondés sur la diffusion, dont l'objectif explicite est de produire non plus une structure, mais une **distribution** de structures représentative de l'ensemble conformationnel.
+
+Cependant, comme nous l'avions déjà souligné, l'obstacle fondamental n'est pas seulement algorithmique : il est lié aux **données**. Il n'existe pas, pour la dynamique des protéines, d'équivalent de la Protein Data Bank — pas de grand jeu de données standardisé décrivant les mouvements protéiques à haute résolution, ni de représentation unifiée des ensembles conformationnels. Or, les systèmes d'IA récents tirent leur puissance de l'abondance de données d'entraînement. C'est pourquoi la prédiction de la dynamique demeure aujourd'hui un problème largement ouvert, et constitue probablement la prochaine grande frontière de la biologie structurale computationnelle.
+
+Sources :  
+https://onlinelibrary.wiley.com/doi/full/10.1002/qub2.70035
+
+### Une révolution qui dépasse la structure
+
+Jusqu'ici, nous sommes restés dans le cadre de la biologie structurale, fidèle au fil conducteur de ce cours. Mais il serait réducteur de croire que la révolution de l'IA se limite à la prédiction et à la conception de structures protéiques. En réalité, les mêmes ingrédients — apprentissage profond (*deep learning*), modèles génératifs, capacité à exploiter d'immenses jeux de données — transforment aujourd'hui l'ensemble de la bio‑informatique. Nous en donnons ici un aperçu, sans prétendre à l'exhaustivité, afin de situer AlphaFold dans un mouvement bien plus large.
+
+En **génomique**, l'IA est devenue un outil central de l'analyse des données de séquençage. Un exemple emblématique est **DeepVariant**, développé par Google, qui reformule l'identification des variants génétiques (*variant calling*) à partir de données de séquençage de nouvelle génération (*Next‑Generation Sequencing*, NGS) comme un problème de reconnaissance d'images : les lectures alignées sont transformées en représentations visuelles, qu'un réseau de neurones profond apprend ensuite à classer pour distinguer les véritables variations génétiques des erreurs de séquençage, avec une précision remarquable.
+
+En **découverte de médicaments** (*drug discovery*), les modèles génératifs sont employés pour proposer de nouvelles molécules candidates, prédire leur affinité de liaison avec une protéine cible, et hiérarchiser des milliers de composés avant toute synthèse expérimentale. Cette logique rejoint directement le design de protéines évoqué plus haut, et l'on conçoit aisément que la combinaison d'une structure prédite par AlphaFold et de modèles d'affinité accélère considérablement les premières étapes de la conception d'un médicament.
+
+Enfin, dans l'analyse **multi‑omique** (*multi‑omics*), l'IA permet d'intégrer des données de natures très différentes — génomique, transcriptomique, protéomique — pour reconstruire des voies de signalisation, cartographier des réseaux de régulation génique et, à terme, soutenir une **médecine personnalisée** capable d'adapter le diagnostic et le traitement au profil moléculaire de chaque patient. La force de l'IA, dans tous ces domaines, tient à sa capacité à détecter des relations complexes et non linéaires que les modèles statistiques traditionnels peinent à capturer, et à passer ainsi de la simple organisation de bases de données à des prédictions réellement exploitables.
+
+Il convient toutefois de conserver l'esprit critique qui a guidé l'ensemble de ce cours. L'IA ne remplace pas le biologiste, pas plus qu'AlphaFold n'a remplacé la cristallographie ou la cryo‑microscopie électronique : elle déplace le travail, en automatisant certaines tâches et en exigeant en retour de nouvelles compétences pour concevoir, interpréter et valider ces modèles. La région lémanique offre d'ailleurs un terrain particulièrement favorable pour s'y former, avec notamment le **SIB Swiss Institute of Bioinformatics**, qui mène des recherches sur une IA fiable appliquée aux sciences de la vie, et l'**EPFL**, dont plusieurs laboratoires sont dédiés à l'apprentissage automatique en biologie computationnelle.
+
+Sources :  
+https://www.nature.com/articles/nbt.4235  
+https://pmc.ncbi.nlm.nih.gov/articles/PMC11413381/  
+https://www.sib.swiss/trustworthy-ai  
 
 ---
 
