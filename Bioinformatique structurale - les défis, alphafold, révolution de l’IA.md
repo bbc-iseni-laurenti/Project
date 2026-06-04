@@ -1,13 +1,4 @@
-- structure 3D protéines
-- Alphafold
-- Révolution de l’IA en bioinformatique
-
-- Livrables :
-	- Présentation de 15 minutes
-	- Rapport/tuto/instructions : file conducteur du cours avec explications et références. Capter l'attention des étudiants. Rendre le cours intéressant
-	- Exercices : problèmes sur papier ou manipulation sur des sites internet
-	
-https://docs.google.com/presentation/d/18JIR0T6AC7BA6xkrJQSpcKlwdzln7SNlVQrA-vwR4J4/edit?slide=id.g99f2f57a71_0_217#slide=id.g99f2f57a71_0_217
+# Bioinformatique structurale - les défis, alphafold, révolution de l’IA
 
 *Au début du cours, on va juste introduire le concept de bio-informatique structurale.*
 ## Qu'est-ce que la bio-informatique structurale ?
@@ -61,6 +52,7 @@ Bien que les protéines soient considérées comme des macromolécules, elles so
 Source:
 https://www.nature.com/scitable/topicpage/protein-structure-14122136/
 
+
 *Ici on introduit simplement la base de donnée principale pour le stockage de structures des protéines, qui sera aussi utile plus tard.*
 ## PDB
 
@@ -75,6 +67,8 @@ https://www.nsf.gov/impacts/protein-data-bank
 https://pdb101.rcsb.org/learn/paper-models
 
 ---
+
+*On a estimé important parler des méthodes classiques expérimentales utilisées pour la prédiction de la structure des protéines, sachant aussi qu'elles sont toujours utilisées (AlphaFold en dépend aussi).*
 ## Quelques méthodes utilisées pour étudier les structures protéiques
 #### Cristallographie aux rayons X
 
@@ -157,6 +151,8 @@ Source:
 https://pmc.ncbi.nlm.nih.gov/articles/PMC3537914/
 
 ---
+
+*De suite on introduit le problème centrale que AlphaFold essaye de résoudre, pour pouvoir prédire la structure d'une protéine quelquonque seulement en connaissant sa séquence d'acides aminés.*
 ## Le problème du repliement des protéines
 
 Abréviation de « problème de prédiction de la structure des protéines ». Le défi est le suivant : peut‑on prédire la structure 3D finale d’une protéine à partir de sa seule séquence d’acides aminés ?
@@ -195,6 +191,8 @@ Beaucoup de ces limitations ont été profondément transformées par AlphaFold 
 Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC2680823/
 
 ---
+
+*On parle de CASP, parce que c'est en cours d'une de ces compétitions que AlphaFold est devenu célèbre.*
 ## CASP
 
 **CASP (Critical Assessment of Structure Prediction)** est une expérience communautaire mondiale, organisée tous les deux ans, qui évalue les méthodes computationnelles de prédiction de la structure tridimensionnelle (3D) des protéines à partir de leur séquence d’acides aminés. C’est la compétition de référence où les chercheurs prédisent des structures protéiques avant que les structures expérimentales correspondantes ne soient rendues publiques. CASP est donc aussi le terrain d’essai pour valider les outils d’intelligence artificielle (IA) et les méthodes computationnelles en biologie structurale.
@@ -207,6 +205,8 @@ Sources:
 https://pmc.ncbi.nlm.nih.gov/articles/PMC8726744/
 
 ---
+
+*Ainsi on arrive finalement à la méthode qui a autant révolutionné la bioinformatique structurale.*
 ## AlphaFold 
 
 *Predicting the three-dimensional structure that a protein will adopt based solely on its amino acid sequence \[...\] has been an important open research problem for more than 50 years. Despite recent progress, existing methods fall far short of atomic accuracy, especially when no homologous structure is available. Here we provide the first computational method that can regularly predict protein structures with atomic accuracy even in cases in which no similar structure is known.*
@@ -291,6 +291,8 @@ https://pmc.ncbi.nlm.nih.gov/articles/PMC8371605/
 https://pmc.ncbi.nlm.nih.gov/articles/PMC8592092/
 
 ---
+
+*Mais c'est important toujours de garder à l'esprit que tout n'est pas résolu: AlphaFold a ses limites. De plus, on ne peut pas completement se passer des méthodes expérimentales.*
 ## Ce que AlphaFold ne résout pas entièrement
 
 AlphaFold a résolu une **grande partie** du problème de prédiction de structure protéique. Il a accéléré la recherche biologique. Il a aidé les chercheurs à étudier des protéines difficiles à analyser expérimentalement. Il a ouvert de nouvelles possibilités en médecine, en découverte de médicaments et en biotechnologie. Mais il n’a **pas** résolu l’ensemble du problème biologique plus large consistant à comprendre les protéines.
@@ -421,7 +423,9 @@ If you are located in or near Lausanne, you have access to a world-class hub of 
 
 While AI will not replace human bioinformaticians, it will fundamentally transform their roles, requiring professionals to learn and adapt to AI-driven pipelines.
 
+---
 
+*Pour les plus curieux.*
 ## Annexe : à quel point la bibliothèque de structures de la PDB est‑elle complète ?
 
 La Protein Data Bank (PDB) est immense et extrêmement précieuse, mais elle est encore très loin d’être une « bibliothèque complète » de toutes les structures protéiques.
