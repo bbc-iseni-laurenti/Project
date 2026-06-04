@@ -1,4 +1,4 @@
-# Bioinformatique structurale - les défis, alphafold, révolution de l’IA
+# Bio-informatique structurale - les défis, alphafold, révolution de l’IA
 
 *Au début du cours, on va juste introduire le concept de bio-informatique structurale.*
 
@@ -19,9 +19,9 @@ Source :
 
 ## La structure des protéines
 
-Les protéines sont les produits finaux du processus de décodage qui trouve son origine dans l'information contenue dans l'ADN cellulaire. Véritables moteurs de la cellule, les protéines constituent les éléments structurels et moteurs de celle-ci, et jouent le rôle de catalyseurs dans pratiquement toutes les réactions biochimiques qui se produisent chez les êtres vivants.
+Les protéines représentent l’aboutissement du processus de décodage de l’information génétique contenue dans l’ADN cellulaire. Véritables moteurs du fonctionnement cellulaire, elles assurent à la fois des rôles structuraux et mécaniques, et agissent comme catalyseurs dans la quasi‑totalité des réactions biochimiques essentielles à la vie.
 
-Les éléments constitutifs des protéines sont les acides aminés, de petites molécules organiques composées d'un atome de carbone alpha (central) lié à un groupe amino, un groupe carboxyle, un atome d'hydrogène et un composant variable appelé chaîne latérale.
+Elles sont constituées d’acides aminés, de petites molécules organiques formées d’un atome de carbone alpha (central) lié à un groupe amino, un groupe carboxyle, un atome d’hydrogène et une chaîne latérale variable. C’est cette chaîne latérale qui confère à chaque acide aminé — et donc à chaque protéine — ses propriétés particulières.
 
 ![[Pasted image 20260513161547.png]]
 
@@ -216,7 +216,7 @@ https://pmc.ncbi.nlm.nih.gov/articles/PMC8726744/
 
 ---
 
-*Ainsi on arrive finalement à la méthode qui a autant révolutionné la bioinformatique structurale.*
+*Ainsi on arrive finalement à la méthode qui a autant révolutionné la bio-informatique structurale.*
 
 ## AlphaFold 
 
