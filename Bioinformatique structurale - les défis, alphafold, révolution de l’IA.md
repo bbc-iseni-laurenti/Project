@@ -424,6 +424,74 @@ La différence majeure avec AlphaFold2 est conceptuelle. AlphaFold2 prédisait e
 
 Cette extension s'accompagne d'un changement d'architecture. Le module de structure d'AlphaFold2, qui reposait sur un raisonnement géométrique en corps rigide, est remplacé par un **module de diffusion** (*Diffusion Module*). Le principe des modèles de diffusion, sur lequel nous reviendrons plus loin à propos du design de protéines, consiste à partir d'un nuage d'atomes essentiellement aléatoire, puis à le « débruiter » progressivement jusqu'à obtenir une structure cohérente. Ce changement permet de générer directement les coordonnées atomiques de l'ensemble du complexe, sans imposer la même rigidité géométrique qu'auparavant. Le bloc Evoformer, cœur d'AlphaFold2, est également remanié et allégé, le réseau s'appuyant désormais un peu moins sur l'alignement multiple de séquences (MSA) et davantage sur le raisonnement direct au niveau des paires de résidus.
 
+Le schéma ci‑dessous résume cette évolution en mettant les deux pipelines en regard. On y voit que la partie « entrées » s'élargit aux acides nucléiques et aux ligands, que le raisonnement central reste fondé sur l'échange itératif entre représentations, mais que la production des coordonnées finales bascule d'un module géométrique en corps rigide vers un module de diffusion.
+
+```mermaid
+flowchart TB
+    subgraph AF2["AlphaFold2 (2021)"]
+        direction TB
+        A1["Séquence protéique<br/>+ MSA (séquences évolutives)"]
+        A2["Embeddings initiaux"]
+        A3["48 blocs Evoformer<br/>(séquence ↔ paires)"]
+        A4["Module de structure<br/>(géométrie, corps rigide)"]
+        A5["Coordonnées 3D"]
+        A6["Recyclage / raffinement"]
+        A7["Structure d'UNE protéine"]
+        A1 --> A2 --> A3 --> A4 --> A5 --> A6 --> A7
+        A6 -. recyclage .-> A3
+    end
+
+    subgraph AF3["AlphaFold3 (2024)"]
+        direction TB
+        B1["Protéine(s) + ADN / ARN<br/>+ ligands + ions + modifications<br/>(MSA, rôle réduit)"]
+        B2["Embeddings initiaux"]
+        B3["Bloc central remanié<br/>(Evoformer allégé, ↓ dépendance MSA)"]
+        B4["Module de DIFFUSION<br/>(débruitage d'un nuage d'atomes)"]
+        B5["Coordonnées 3D du complexe"]
+        B6["Recyclage / raffinement"]
+        B7["Structure d'un COMPLEXE complet"]
+        B1 --> B2 --> B3 --> B4 --> B5 --> B6 --> B7
+        B6 -. recyclage .-> B3
+    end
+
+    classDef diff fill:#ffe0b2,stroke:#e65100,stroke-width:2px;
+    class B4 diff;
+```
+
+Le schéma ci‑dessous résume cette évolution en mettant les deux pipelines en regard. On y voit que la partie « entrées » s'élargit aux acides nucléiques et aux ligands, que le raisonnement central reste fondé sur l'échange itératif entre représentations, mais que la production des coordonnées finales bascule d'un module géométrique en corps rigide vers un module de diffusion.
+
+```mermaid
+flowchart TB
+    subgraph AF2["AlphaFold2 (2021)"]
+        direction TB
+        A1["Séquence protéique<br/>+ MSA (séquences évolutives)"]
+        A2["Embeddings initiaux"]
+        A3["48 blocs Evoformer<br/>(séquence ↔ paires)"]
+        A4["Module de structure<br/>(géométrie, corps rigide)"]
+        A5["Coordonnées 3D"]
+        A6["Recyclage / raffinement"]
+        A7["Structure d'UNE protéine"]
+        A1 --> A2 --> A3 --> A4 --> A5 --> A6 --> A7
+        A6 -. recyclage .-> A3
+    end
+
+    subgraph AF3["AlphaFold3 (2024)"]
+        direction TB
+        B1["Protéine(s) + ADN / ARN<br/>+ ligands + ions + modifications<br/>(MSA, rôle réduit)"]
+        B2["Embeddings initiaux"]
+        B3["Bloc central remanié<br/>(Evoformer allégé, ↓ dépendance MSA)"]
+        B4["Module de DIFFUSION<br/>(débruitage d'un nuage d'atomes)"]
+        B5["Coordonnées 3D du complexe"]
+        B6["Recyclage / raffinement"]
+        B7["Structure d'un COMPLEXE complet"]
+        B1 --> B2 --> B3 --> B4 --> B5 --> B6 --> B7
+        B6 -. recyclage .-> B3
+    end
+
+    classDef diff fill:#ffe0b2,stroke:#e65100,stroke-width:2px;
+    class B4 diff;
+```
+
 AlphaFold3 a néanmoins suscité une controverse importante, qui mérite d'être mentionnée car elle illustre une tension propre à ce domaine. Contrairement à AlphaFold2, dont le code et les poids du modèle avaient été rendus publics, ce qui avait largement contribué à son adoption massive et à l'émergence d'outils dérivés, AlphaFold3 n'a d'abord été accessible qu'au travers d'un serveur web, sans publication du code ni des paramètres entraînés. Une partie de la communauté scientifique a vivement critiqué ce choix, jugé contraire aux principes de reproductibilité et de partage qui avaient justement fait la force d'AlphaFold2. Le code a finalement été libéré quelques mois plus tard, pour un usage académique, mais cet épisode rappelle que la « révolution de l'IA » en biologie soulève aussi des questions d'ouverture, de transparence et de gouvernance, et non uniquement des questions techniques.
 
 Sources :  
