@@ -508,6 +508,8 @@ Le représentant le plus connu de cette approche est **ESMFold**, développé à
 Sources :  
 https://www.science.org/doi/10.1126/science.ade2574
 
+> **Démonstration pratique.** Pour illustrer concrètement ce compromis, nous avons construit un notebook qui compare, sur une même séquence, la prédiction d'AlphaFold2 (avec MSA, via ColabFold) et celle d'ESMFold (sans MSA), toutes deux confrontées à la structure expérimentale issue de la PDB et évaluées par RMSD et TM-score. Le notebook est accessible ici : https://colab.research.google.com/drive/14GpngdTcJCzNoNgB3ZggNnuB45cmIg0z?usp=sharing
+
 ### Du prédire au concevoir : l'IA générative et le design de protéines
 
 Les approches présentées jusqu'ici, y compris AlphaFold, partagent un même objectif : étant donné une protéine existante, en prédire la structure. Or, l'une des évolutions les plus marquantes de ces dernières années est un véritable renversement de perspective. La question n'est plus seulement « quelle est la forme de cette protéine ? », mais « quelle séquence d'acides aminés faut‑il construire pour obtenir une protéine ayant la forme et la fonction que je souhaite ? ». On passe ainsi de la **prédiction** à la **conception** (*protein design*), c'est‑à‑dire à l'invention de protéines qui n'existent pas dans la nature.
